@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.3.0
+    volumes:
+      - ./mysql/backup_17042024_1736.sql:/docker-entrypoint-initdb.d/backup.sql
+    env_file:
+      - ./.env.dev
+    ports:
+      - 3307:3306
+
+  web:
+    build: ./
+    command: /usr/bin/supervisord
+    volumes:
+      - ./:/usr/src/app/
+    expose:
+      - 8000
+      - 5555
+    env_file:
+      - ./.env.dev
+    depends_on:
+      - db
+      - redis  # Depend on Redis service as well
+
+  redis:  # Redis service definition
+    image: redis:latest  # You can specify a specific version if needed
+
+#  nginx:
+#    build: ./nginx
+#    ports:
+#      - 80:80
+#    depends_on:
+#      - web
+volumes:
+  db_data:
