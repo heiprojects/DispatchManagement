@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 
 # copy project
-COPY . .
+COPY .. .
 
 # install python dependencies
 RUN pip install --upgrade pip

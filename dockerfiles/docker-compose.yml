@@ -6,12 +6,12 @@ services:
     volumes:
       - db_data:/var/lib/mysql
     env_file:
-      - ./.env.dev
+      - .env.dev
     ports:
       - 3307:3306
 
   web:
-    build: ./
+    build: ..
     command: /usr/bin/supervisord
     volumes:
       - ./:/usr/src/app/
@@ -19,7 +19,7 @@ services:
       - 8000
       - 5555
     env_file:
-      - ./.env.dev
+      - .env.dev
     depends_on:
       - db
       - redis  # Depend on Redis service as well
