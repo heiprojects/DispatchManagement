@@ -1,8 +1,8 @@
 from django.db import models
-from category import Category
-from admin import Admin
-from event_status import EventStatusType
-from patient import Patient
+from .category import Category
+from .admin import Admin
+from .event_status import EventStatusType
+from .patient import Patient
 
 
 class Event(models.Model):

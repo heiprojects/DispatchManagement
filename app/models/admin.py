@@ -1,6 +1,6 @@
 from django.db import models
-from roles import Roles
-from stations import Station
+from .roles import Roles
+from .stations import Station
 
 
 class Admin(models.Model):
