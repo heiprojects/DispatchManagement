@@ -1,14 +1,96 @@
-import hashlib
-import hmac
-import json
-from django.http import HttpRequest, JsonResponse, HttpResponse
-from Logger import logger
+from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework import status
+from .models.agent import Agent
+from .models.admin import Admin
+from .models.stations import Station
+from .models.roles import Roles
+from .models.genders import Genders
+from .models.event import Event
+from .models.patient import Patient
+from .models.instrument import Instrument
+from .serializers import (AgentSerializer, AdminSerializer, StationSerializer, RolesSerializer, GendersSerializer
+, EventSerializer, PatientSerializer, InstrumentSerializer)
 
 
-def index(request: HttpRequest):
-    if request.method == "POST":
-        # return did_receive_message(request)
-        None
-    elif request.method == "GET":
-        # return validate(request)
-        None
+class AgentViewSet(viewsets.ModelViewSet):
+    queryset = Agent.objects.all()
+    serializer_class = AgentSerializer
+
+    @action(detail=True, methods=['post'])
+    def deactivate(self, request, pk=None):
+        agent = self.get_object()
+        agent.is_active = False
+        agent.save()
+        return Response({'status': 'Agent deactivated'}, status=status.HTTP_200_OK)
+
+    @action(detail=True, methods=['post'])
+    def activate(self, request, pk=None):
+        agent = self.get_object()
+        agent.is_active = True
+        agent.save()
+        return Response({'status': 'Agent activated'}, status=status.HTTP_200_OK)
+
+
+class AdminViewSet(viewsets.ModelViewSet):
+    queryset = Admin.objects.all()
+    serializer_class = AdminSerializer
+
+
+class StationViewSet(viewsets.ModelViewSet):
+    queryset = Station.objects.all()
+    serializer_class = StationSerializer
+
+
+class RolesViewSet(viewsets.ModelViewSet):
+    queryset = Roles.objects.all()
+    serializer_class = RolesSerializer
+
+
+class GendersViewSet(viewsets.ModelViewSet):
+    queryset = Genders.objects.all()
+    serializer_class = GendersSerializer
+
+
+class EventViewSet(viewsets.ModelViewSet):
+    queryset = Event.objects.all()
+    serializer_class = EventSerializer
+
+    @action(detail=True, methods=['post'])
+    def delete(self, request, pk=None):
+        event = self.get_object()
+        event.is_deleted = True
+        event.save()
+        return Response({'status': 'Event deleted'}, status=status.HTTP_200_OK)
+
+
+class PatientViewSet(viewsets.ModelViewSet):
+    queryset = Patient.objects.all()
+    serializer_class = PatientSerializer
+
+    @action(detail=True, methods=['post'])
+    def deactivate(self, request, pk=None):
+        patient = self.get_object()
+        patient.is_active = False
+        patient.save()
+        return Response({'status': 'Patient deactivated'}, status=status.HTTP_200_OK)
+
+    @action(detail=True, methods=['post'])
+    def activate(self, request, pk=None):
+        patient = self.get_object()
+        patient.is_active = True
+        patient.save()
+        return Response({'status': 'Patient activated'}, status=status.HTTP_200_OK)
+
+
+class InstrumentViewSet(viewsets.ModelViewSet):
+    queryset = Instrument.objects.all()
+    serializer_class = InstrumentSerializer
+
+    @action(detail=True, methods=['post'])
+    def delete(self, request, pk=None):
+        instrument = self.get_object()
+        instrument.is_deleted = True
+        instrument.save()
+        return Response({'status': 'Instrument deleted'}, status=status.HTTP_200_OK)
