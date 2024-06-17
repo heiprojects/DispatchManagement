@@ -1,6 +1,7 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
 from rest_framework import status
 from .models.agent import Agent
 from .models.admin import Admin
@@ -15,6 +16,7 @@ from .serializers import (AgentSerializer, AdminSerializer, StationSerializer, R
 
 
 class AgentViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Agent.objects.all()
     serializer_class = AgentSerializer
 
@@ -34,26 +36,31 @@ class AgentViewSet(viewsets.ModelViewSet):
 
 
 class AdminViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Admin.objects.all()
     serializer_class = AdminSerializer
 
 
 class StationViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Station.objects.all()
     serializer_class = StationSerializer
 
 
 class RolesViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Roles.objects.all()
     serializer_class = RolesSerializer
 
 
 class GendersViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Genders.objects.all()
     serializer_class = GendersSerializer
 
 
 class EventViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Event.objects.all()
     serializer_class = EventSerializer
 
@@ -66,6 +73,7 @@ class EventViewSet(viewsets.ModelViewSet):
 
 
 class PatientViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Patient.objects.all()
     serializer_class = PatientSerializer
 
@@ -85,6 +93,7 @@ class PatientViewSet(viewsets.ModelViewSet):
 
 
 class InstrumentViewSet(viewsets.ModelViewSet):
+    # permission_classes = [IsAuthenticated]
     queryset = Instrument.objects.all()
     serializer_class = InstrumentSerializer
 
