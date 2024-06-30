@@ -1,7 +1,7 @@
 from django.db import models
-from event import Event
-from agent_event_status_type import AgentEventStatusType
-from agent import Agent
+from .event import Event
+from .agent_event_status_type import AgentEventStatusType
+from .agent import Agent
 
 
 class AgentEventStatus(models.Model):

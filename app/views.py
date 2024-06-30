@@ -34,6 +34,14 @@ class AgentViewSet(viewsets.ModelViewSet):
         agent.save()
         return Response({'status': 'Agent activated'}, status=status.HTTP_200_OK)
 
+    @action(detail=False, methods=['get'], url_path='autocomplete')
+    def autocomplete(self, request):
+        query = request.GET.get('q', None)
+        if query:
+            agents = Agent.objects.filter(name__icontains=query)
+            serializer = AgentSerializer(agents, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response({"error": "No query parameter provided"}, status=status.HTTP_400_BAD_REQUEST)
 
 class AdminViewSet(viewsets.ModelViewSet):
     # permission_classes = [IsAuthenticated]
@@ -91,6 +99,15 @@ class PatientViewSet(viewsets.ModelViewSet):
         patient.save()
         return Response({'status': 'Patient activated'}, status=status.HTTP_200_OK)
 
+    @action(detail=False, methods=['get'], url_path='autocomplete')
+    def autocomplete(self, request):
+        query = request.GET.get('q', None)
+        if query:
+            patients = Patient.objects.filter(name__icontains=query)
+            serializer = PatientSerializer(patients, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response({"error": "No query parameter provided"}, status=status.HTTP_400_BAD_REQUEST)
+
 
 class InstrumentViewSet(viewsets.ModelViewSet):
     # permission_classes = [IsAuthenticated]
@@ -103,3 +120,12 @@ class InstrumentViewSet(viewsets.ModelViewSet):
         instrument.is_deleted = True
         instrument.save()
         return Response({'status': 'Instrument deleted'}, status=status.HTTP_200_OK)
+
+    @action(detail=False, methods=['get'], url_path='autocomplete')
+    def autocomplete(self, request):
+        query = request.GET.get('q', None)
+        if query:
+            instruments = Instrument.objects.filter(name__icontains=query)
+            serializer = InstrumentSerializer(instruments, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response({"error": "No query parameter provided"}, status=status.HTTP_400_BAD_REQUEST)

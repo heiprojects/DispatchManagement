@@ -1,7 +1,7 @@
 from django.db import models
-from event import Event
-from instrument import Instrument
-from agent import Agent
+from .event import Event
+from .instrument import Instrument
+from .agent import Agent
 
 class AgentInstrumentEvent(models.Model):
     id = models.AutoField(primary_key=True)

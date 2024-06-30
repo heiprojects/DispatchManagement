@@ -1,0 +1,30 @@
+[
+  {
+    "model": "app.roles",
+    "pk": 1,
+    "fields": {
+      "role": "nurse"
+    }
+  },
+  {
+    "model": "app.roles",
+    "pk": 2,
+    "fields": {
+      "role": "driver"
+    }
+  },
+  {
+    "model": "app.roles",
+    "pk": 3,
+    "fields": {
+      "role": "dispatcher"
+    }
+  },
+  {
+    "model": "app.roles",
+    "pk": 4,
+    "fields": {
+      "role": "dispatcher_driver"
+    }
+  }
+]

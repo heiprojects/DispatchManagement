@@ -1,0 +1,16 @@
+[
+  {
+    "model": "app.genders",
+    "pk": 1,
+    "fields": {
+      "gender": "male"
+    }
+  },
+  {
+    "model": "app.genders",
+    "pk": 2,
+    "fields": {
+      "gender": "female"
+    }
+  }
+]

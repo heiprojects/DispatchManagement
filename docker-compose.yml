@@ -8,17 +8,17 @@ services:
     env_file:
       - .env.dev
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"
 
   redis:  # Redis service definition
     image: redis:latest  # You can specify a specific version if needed
     ports:
-      - "6380:6379"
+      - "127.0.0.1:6380:6379"
 
 #  nginx:
 #    build: ./nginx
 #    ports:
-#      - "80:80"
+#      - "8000:80"
 
 volumes:
   data:
