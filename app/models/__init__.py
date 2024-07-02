@@ -13,3 +13,5 @@ from .patient import Patient
 from .roles import Roles
 from .schedule import Schedule
 from .stations import Station
+from .event_case import EventCase
+from .event_case_type import EventCaseType

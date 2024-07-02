@@ -2,6 +2,7 @@ from django.db import models
 from .stations import Station
 from .genders import Genders
 from .admin import Admin
+from .roles import Roles
 
 
 class Agent(models.Model):
@@ -12,6 +13,7 @@ class Agent(models.Model):
     gender = models.ForeignKey(Genders, on_delete=models.PROTECT, null=False)
     date_of_birth = models.DateField(null=False)
     station = models.ForeignKey(Station, on_delete=models.PROTECT, null=False)
+    role = models.ForeignKey(Roles, on_delete=models.PROTECT, null=False)
     is_active = models.BooleanField(default=True, null=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

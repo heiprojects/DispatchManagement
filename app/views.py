@@ -11,8 +11,9 @@ from .models.genders import Genders
 from .models.event import Event
 from .models.patient import Patient
 from .models.instrument import Instrument
+from .models.event_case import EventCase
 from .serializers import (AgentSerializer, AdminSerializer, StationSerializer, RolesSerializer, GendersSerializer
-, EventSerializer, PatientSerializer, InstrumentSerializer)
+, EventSerializer, PatientSerializer, InstrumentSerializer, EventCaseSerializer)
 
 
 class AgentViewSet(viewsets.ModelViewSet):
@@ -129,3 +130,46 @@ class InstrumentViewSet(viewsets.ModelViewSet):
             serializer = InstrumentSerializer(instruments, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
         return Response({"error": "No query parameter provided"}, status=status.HTTP_400_BAD_REQUEST)
+
+class EventCaseViewSet(viewsets.ModelViewSet):
+    queryset = EventCase.objects.all()
+    serializer_class = EventCaseSerializer
+
+    def create(self, request, *args, **kwargs):
+        if isinstance(request.data, list):
+            # Bulk create
+            unique_data = []
+            existing_data = []
+
+            for item in request.data:
+                if not EventCase.objects.filter(event=item['event'], case=item['case']).exists():
+                    unique_data.append(item)
+                else:
+                    existing_data.append(item)
+
+            if unique_data:
+                serializer = self.get_serializer(data=unique_data, many=True)
+                serializer.is_valid(raise_exception=True)
+                self.perform_create(serializer)
+                headers = self.get_success_headers(serializer.data)
+                response_data = {
+                    "created": serializer.data,
+                    "duplicates": existing_data
+                }
+                return Response(response_data, status=status.HTTP_201_CREATED, headers=headers)
+            else:
+                return Response({"error": "All provided items are duplicates"}, status=status.HTTP_400_BAD_REQUEST)
+
+        else:
+            # Single create
+            if EventCase.objects.filter(event=request.data['event'], case=request.data['case']).exists():
+                return Response({"error": "Duplicate event-case pair"}, status=status.HTTP_400_BAD_REQUEST)
+
+            serializer = self.get_serializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            self.perform_create(serializer)
+            headers = self.get_success_headers(serializer.data)
+            return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()

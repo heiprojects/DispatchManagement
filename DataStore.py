@@ -1,12 +1,10 @@
-import os, django
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "server.settings")
-django.setup()
-
+import SetupDjango
 from typing import List
 from Logger import logger
 from datetime import datetime
 from app.models import Agent, Schedule
 
+#ADD CHECKING AGENT STATUS FILTERING BEFORE GETTING POTENTIAL CANDIDATES
 def get_agents_on_schedule(schedule_datetime: datetime) -> List[Agent]:
     # Extract day of the week and time from the datetime
     day_of_week = schedule_datetime.strftime('%A').capitalize()
@@ -25,7 +23,7 @@ def get_agents_on_schedule(schedule_datetime: datetime) -> List[Agent]:
     # Return the list of agents
     return agents
 
-
+#ADD CHECKING AGENT STATUS FILTERING BEFORE GETTING POTENTIAL CANDIDATES
 def get_agents_without_schedule() -> List[Agent]:
     # Find agents who do not have any schedules
     agents_without_schedule = Agent.objects.filter(
@@ -36,6 +34,7 @@ def get_agents_without_schedule() -> List[Agent]:
 
     return list(agents_without_schedule)
 
+#ADD CHECKING AGENT STATUS FILTERING BEFORE GETTING POTENTIAL CANDIDATES
 def get_all_agents() -> List[Agent]:
     all_agents = Agent.objects.all()
     return list(all_agents)
