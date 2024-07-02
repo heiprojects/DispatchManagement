@@ -2,6 +2,7 @@ from .admin import Admin
 from .agent import Agent
 from .event import Event
 from .category import Category
+from .days_of_week import DaysOfWeek
 from .agent_event_status import AgentEventStatus
 from .agent_event_status_type import AgentEventStatusType
 from .agent_instrument_event import AgentInstrumentEvent
@@ -10,4 +11,5 @@ from .genders import Genders
 from .instrument import Instrument
 from .patient import Patient
 from .roles import Roles
+from .schedule import Schedule
 from .stations import Station

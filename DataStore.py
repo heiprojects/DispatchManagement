@@ -1,50 +1,41 @@
-import json
-from enum import Enum
+import os, django
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "server.settings")
+django.setup()
+
+from typing import List
 from Logger import logger
-from app.models import agent
+from datetime import datetime
+from app.models import Agent, Schedule
+
+def get_agents_on_schedule(schedule_datetime: datetime) -> List[Agent]:
+    # Extract day of the week and time from the datetime
+    day_of_week = schedule_datetime.strftime('%A').capitalize()
+    schedule_time = schedule_datetime.time()
+
+    # Find schedules that match the given datetime
+    schedules = Schedule.objects.filter(
+        day_of_week__name=day_of_week,
+        start_time__lte=schedule_time,
+        end_time__gte=schedule_time,
+    )
+
+    # Extract unique agents from the schedules
+    agents = [Schedule.agent for Schedule in schedules]
+
+    # Return the list of agents
+    return agents
 
 
-def getUser(phone: str) -> agent:
-    agentUser, created = agent.objects.get_or_create(phone=phone)
-    return agentUser
+def get_agents_without_schedule() -> List[Agent]:
+    # Find agents who do not have any schedules
+    agents_without_schedule = Agent.objects.filter(
+        is_active=True
+    ).exclude(
+        id__in=Schedule.objects.values_list('agent_id', flat=True)
+    )
 
-# def addUserQuestion(question: str, userId: str, isInteraction: bool = False, isAudio:bool = False) -> UserQuestion:
-#     user: agentUser = agent.objects.filter(id=userId).first()
-#     if user:
-#         userQuestion = UserQuestion()
-#         userQuestion.user_id = userId
-#         userQuestion.question = question
-#         userQuestion.language = user.language
-#         userQuestion.is_interaction = int(isInteraction)
-#         userQuestion.is_from_audio = int(isAudio)
-#         userQuestion.save()
-#         return userQuestion
-#     logger.warning(f"Attempt to add a question to a none existing user {userId}")
+    return list(agents_without_schedule)
 
-
-# def addQuestionResponse(question_id: int, response: str, englishResponse: str, cost: float) -> QuestionResponse:
-#     question: UserQuestion = UserQuestion.objects.filter(id=question_id).first()
-#     if question:
-#         questionResponse = QuestionResponse()
-#         questionResponse.language = question.language
-#         questionResponse.english_response = englishResponse
-#         questionResponse.language_response = response
-#         questionResponse.save()
-#
-#         # Linking response to the question
-#         question.response = questionResponse
-#         question.cost = cost
-#         question.save()
-#
-#         # Update user total cost
-#         user = question.user
-#         user.accumulated_cost = (user.accumulated_cost or 0) + cost
-#         user.save()
-#
-#         # Update country total cost
-#         country = user.country_code
-#         country.accumulated_cost = (user.country_code.accumulated_cost or 0) + cost
-#         country.save()
-#
-#         return questionResponse
-#     logger.warning(f"Attempt to add a response to a none existing question")
+def get_all_agents() -> List[Agent]:
+    all_agents = Agent.objects.all()
+    return list(all_agents)
