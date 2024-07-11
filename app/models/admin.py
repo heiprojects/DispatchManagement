@@ -4,7 +4,7 @@ from .stations import Station
 
 
 class Admin(models.Model):
-    id = models.CharField(primary_key=True, max_length=100)
+    id = models.AutoField(primary_key=True)
     username = models.CharField(max_length=100, null=False)
     password = models.CharField(max_length=100, null=False)
     role = models.ForeignKey(Roles, on_delete=models.PROTECT, null=False)

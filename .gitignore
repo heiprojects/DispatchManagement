@@ -2,3 +2,4 @@
 /.idea/
 .env.dev
 db.sqlite3
+config.py

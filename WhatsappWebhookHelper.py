@@ -2,13 +2,9 @@ from enum import Enum
 import json
 from dataclasses import dataclass
 from Logger import logger
-from DataStore import getUser
 from WhatsappAPI import ReceiveUserInteractionResponse, \
     get_message_type_from_payload, WhatsappWebhookEventType, get_receive_text_payload, get_interaction_response, \
-    send_whatsapp_message, send_whatsapp_audio_message, send_whatsapp_buttons_message, get_audio
-from django.utils import timezone
-import app.tasks as scheduler
-from celery import chain
+    get_audio
 
 
 class QuestionType(Enum):
@@ -73,14 +69,17 @@ def get_question_type_from_row_id(rowId: str) -> None | QuestionType:
 
 
 def handle_whatsapp_user_question(phone: str, message: str, reply_message_id: str):
-    botUser = getUser(phone=phone)
+    # botUser = getUser(phone=phone)
     # question = addUserQuestion(question=message, userId=botUser.id)
+    None
 
 
 def handle_whatsapp_user_audio(wa_id: str, audio: bytes, reply_message_id: str):
-    botUser = getUser(phone=wa_id)
+    # botUser = getUser(phone=wa_id)
     # question = addUserQuestion(question=message, userId=botUser.id)
+    None
 
 
 def handle_whatsapp_user_interaction(interactionResponse: ReceiveUserInteractionResponse):
-    botUser = getUser(phone=interactionResponse.wa_id)
+    # botUser = getUser(phone=interactionResponse.wa_id)
+    None

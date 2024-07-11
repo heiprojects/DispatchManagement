@@ -3,9 +3,7 @@ from requests_toolbelt.multipart.encoder import MultipartEncoder
 from enum import Enum
 from dataclasses import dataclass
 from Logger import logger
-
-WHATSAPP_AUTH_KEY = ""
-WHATSAPP_API_ENDPOINT = ""
+from config import *
 
 headers = {
     "Content-Type": "application/json",
@@ -269,13 +267,6 @@ def send_whatsapp_reply_list_message(question_type: str, wa_id: str, body: str, 
 
 def send_whatsapp_buttons_message(question_type: str, wa_id: str, body: str, footer: str, buttons: list[str],
                                   ids_suffix: list[str], button_message: str, max_length=1024):
-    # text_messages: str = split_text_into_chunks(body)
-    #
-    # for i, message in enumerate(text_messages):
-    #     if i < len(text_messages) - 1:
-    #         send_whatsapp_message(wa_id, message)
-    # message = text_messages[-1]
-
     if len(body) + len(f"\n\n{button_message}") >= max_length:
         send_whatsapp_message(wa_id, body)
         message = button_message
@@ -332,4 +323,43 @@ def send_whatsapp_audio_message(to: str, media, reply_message_id: str = None):
     r = requests.post(url=API_ENDPOINT, headers=headers, json=data)
     if r.status_code > 299:
         raise Exception("Whatsapp Upload Audio Failed")
+    return r.json()
+
+
+def send_whatsapp_template(to: str, template_name: str, language_code: str, template_text: str, scheduled_time: str):
+    API_ENDPOINT = f"{WHATSAPP_API_ENDPOINT}/messages"
+
+    data = {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": to,
+        "type": "template",
+        "template": {
+            "name": template_name,
+            "language": {
+                "code": language_code
+            },
+            "components": [
+                {
+                    "type": "body",
+                    "parameters": [
+                        {
+                            "type": "text",
+                            "text": template_text
+                        },
+                        {
+                            "type": "date_time",
+                            "date_time": {
+                                "fallback_value": scheduled_time
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+
+    r = requests.post(url=API_ENDPOINT, headers=headers, json=data)
+    if r.status_code > 299:
+        raise Exception("Whatsapp Send Template Failed")
     return r.json()

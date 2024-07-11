@@ -12,7 +12,7 @@ class RetryTask(celery.Task):
 
 
 @shared_task(bind=True, base=RetryTask)
-def sample_function(self: celery.Task, jsonPayload: dict):
+def schedule_whatsapp_initial_trigger(self: celery.Task, jsonPayload: dict):
     try:
         #function from outside app directory
         None
