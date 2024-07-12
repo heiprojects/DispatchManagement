@@ -3,3 +3,8 @@
 .env.dev
 db.sqlite3
 config.py
+/nginx/certificates/humanitarianengineering_xyz.key
+/nginx/humanitarianengineering_xyz.ca-bundle
+/nginx/humanitarianengineering_xyz.p7b
+/nginx/humanitarianengineering_xyz.crt
+/nginx/certificates/humanitarianengineering_xyz_chain.crt

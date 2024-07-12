@@ -14,11 +14,13 @@ services:
     image: redis:latest  # You can specify a specific version if needed
     ports:
       - "127.0.0.1:6380:6379"
-
+#
 #  nginx:
-#    build: ./nginx
+#    build:
+#      context: ./nginx
 #    ports:
-#      - "8000:80"
+#      - "80:80"
+#      - "443:443"
 
 volumes:
   data:
