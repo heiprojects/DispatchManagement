@@ -1,5 +1,5 @@
 #Use DataStore for EventFormation Algorithm
-from DataStore import get_agents_on_schedule,get_agents_without_schedule
+from data_store import get_agents_on_schedule,get_agents_without_schedule
 from datetime import datetime
 from enum import Enum
 from typing import List, Tuple

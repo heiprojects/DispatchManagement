@@ -1,0 +1,51 @@
+[
+    {
+        "model": "whatsapp.MessageType",
+        "pk": 1,
+        "fields": {
+            "name": "reply_list"
+        }
+    },
+    {
+        "model": "whatsapp.MessageType",
+        "pk": 2,
+        "fields": {
+            "name": "buttons"
+        }
+    },
+    {
+        "model": "whatsapp.MessageType",
+        "pk": 3,
+        "fields": {
+            "name": "audio"
+        }
+    },
+    {
+        "model": "whatsapp.MessageType",
+        "pk": 4,
+        "fields": {
+            "name": "template"
+        }
+    },
+    {
+        "model": "whatsapp.MessageType",
+        "pk": 5,
+        "fields": {
+            "name": "request_location"
+        }
+    },
+    {
+        "model": "whatsapp.MessageType",
+        "pk": 6,
+        "fields": {
+            "name": "send_location"
+        }
+    },
+    {
+        "model": "whatsapp.MessageType",
+        "pk": 7,
+        "fields": {
+            "name": "link"
+        }
+    }
+]

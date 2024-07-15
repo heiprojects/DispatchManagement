@@ -1,6 +1,6 @@
-import SetupDjango
+import setup_django
 from typing import List
-from Logger import logger
+from logger import logger
 from datetime import datetime
 from app.models import Agent, Schedule
 

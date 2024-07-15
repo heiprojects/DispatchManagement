@@ -1,7 +1,7 @@
 # tasks.py
 from celery import shared_task
 import celery
-from Logger import logger
+from logger import logger
 
 
 class RetryTask(celery.Task):

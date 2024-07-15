@@ -2,7 +2,7 @@ import requests
 from requests_toolbelt.multipart.encoder import MultipartEncoder
 from enum import Enum
 from dataclasses import dataclass
-from Logger import logger
+from logger import logger
 from config import *
 
 headers = {
@@ -362,4 +362,83 @@ def send_whatsapp_template(to: str, template_name: str, language_code: str, temp
     r = requests.post(url=API_ENDPOINT, headers=headers, json=data)
     if r.status_code > 299:
         raise Exception("Whatsapp Send Template Failed")
+    return r.json()
+
+
+def request_location(to: str, text: str):
+    API_ENDPOINT = f"{WHATSAPP_API_ENDPOINT}/messages"
+
+    data = {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "type": "interactive",
+        "to": to,
+        "interactive": {
+            "type": "location_request_message",
+            "body": {
+                "text": text
+            },
+            "action": {
+                "name": "send_location"
+            }
+        }
+    }
+
+    r = requests.post(url=API_ENDPOINT, headers=headers, json=data)
+    if r.status_code > 299:
+        raise Exception("Whatsapp Request Location Failed")
+    return r.json()
+
+
+def send_location(to: str, latitude: str, longitude: str, name: str, address: str = ''):
+    API_ENDPOINT = f"{WHATSAPP_API_ENDPOINT}/messages"
+
+    data = {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": to,
+        "type": "location",
+        "location": {
+            "latitude": latitude,
+            "longitude": longitude,
+            "name": name,
+            "address": address
+        }
+    }
+
+    r = requests.post(url=API_ENDPOINT, headers=headers, json=data)
+    if r.status_code > 299:
+        raise Exception("Whatsapp Request Location Failed")
+    return r.json()
+
+
+def send_link(to: str, text: str, url: str, display_text: str):
+    API_ENDPOINT = f"{WHATSAPP_API_ENDPOINT}/messages"
+
+    data = {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": to,
+        "type": "interactive",
+        "interactive": {
+            "type": "cta_url",
+            "body": {
+                "text": text
+            },
+            "footer": {
+                "text": "Humanitarian Engineering AUB."
+            },
+            "action": {
+                "name": "cta_url",
+                "parameters": {
+                    "display_text": "Click to chat",
+                    "url": url
+                }
+            }
+        }
+    }
+
+    r = requests.post(url=API_ENDPOINT, headers=headers, json=data)
+    if r.status_code > 299:
+        raise Exception("Whatsapp Request Location Failed")
     return r.json()
