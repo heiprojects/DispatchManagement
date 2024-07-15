@@ -36,9 +36,9 @@ class WhatsAppAudioMessage(models.Model):
 class WhatsAppTemplateMessage(models.Model):
     id = models.AutoField(primary_key=True)
     template_name = models.CharField(max_length=255)
-    language_code = models.CharField(max_length=10)
+    language_code = models.ForeignKey(Language, on_delete=models.PROTECT)
     template_text = models.TextField()
-    scheduled_time = models.DateTimeField()
+    scheduled_time = models.TextField()
 
 
 # Table for WhatsApp Location Request Message

@@ -3,7 +3,7 @@
     "model": "whatsapp.Language",
     "pk": 1,
     "fields": {
-      "language": "Arabic"
+      "language": "ar"
     }
   }
 ]
