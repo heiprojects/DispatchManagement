@@ -1,33 +1,48 @@
 from django.db import models
 from .supported_language import Language
-from .message_code import MessageCode
+from .message_buttons_flow import MessageButtonFlow
+
+
+#Table for Whatsapp Message
+class WhatsAppTextMessage(models.Model):
+    id = models.AutoField(primary_key=True)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
+    body = models.TextField()
 
 
 # Table for WhatsApp Reply List Message
 class WhatsAppReplyListMessage(models.Model):
     id = models.AutoField(primary_key=True)
-    question_type = models.CharField(max_length=255)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
     body = models.TextField()
     footer = models.TextField()
-    button_title = models.CharField(max_length=255)
-    rows = models.JSONField()  # Storing list of rows as JSON
+
+
+class WhatsAppReplyListMessageButtons(models.Model):
+    id = models.AutoField(primary_key=True)
+    message = models.ForeignKey(WhatsAppReplyListMessage, on_delete=models.PROTECT)
+    button_flow = models.ForeignKey(MessageButtonFlow, on_delete=models.PROTECT)
 
 
 # Table for WhatsApp Buttons Message
 class WhatsAppButtonsMessage(models.Model):
     id = models.AutoField(primary_key=True)
-    question_type = models.CharField(max_length=255)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
+    title = models.TextField(null=True)
     body = models.TextField()
-    footer = models.TextField()
-    buttons = models.JSONField()  # Storing list of buttons as JSON
-    ids_suffix = models.JSONField()  # Storing list of id suffixes as JSON
-    button_message = models.TextField()
-    max_length = models.IntegerField(default=1024)
+    # footer is the InterventionType
+
+
+class WhatsAppButtonsMessageButtons(models.Model):
+    id = models.AutoField(primary_key=True)
+    message = models.ForeignKey(WhatsAppButtonsMessage, on_delete=models.PROTECT)
+    button_flow = models.ForeignKey(MessageButtonFlow, on_delete=models.PROTECT)
 
 
 # Table for WhatsApp Audio Message
 class WhatsAppAudioMessage(models.Model):
     id = models.AutoField(primary_key=True)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
     media = models.FileField(upload_to='media/')
     reply_message_id = models.CharField(max_length=255, null=True, blank=True)
 
@@ -37,19 +52,25 @@ class WhatsAppTemplateMessage(models.Model):
     id = models.AutoField(primary_key=True)
     template_name = models.CharField(max_length=255)
     language_code = models.ForeignKey(Language, on_delete=models.PROTECT)
-    template_text = models.TextField()
-    scheduled_time = models.TextField()
+    location_name = models.TextField(null=True)
+    address = models.TextField(null=True)
+    template_text = models.TextField(null=True)
+    patient_text = models.TextField(null=True)
+    case = models.TextField(null=True)
+    scheduled_time = models.TextField(null=True)
 
 
 # Table for WhatsApp Location Request Message
 class WhatsAppLocationRequestMessage(models.Model):
     id = models.AutoField(primary_key=True)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
     text = models.TextField()
 
 
 # Table for WhatsApp Location Message
 class WhatsAppLocationMessage(models.Model):
     id = models.AutoField(primary_key=True)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
     latitude = models.CharField(max_length=50)
     longitude = models.CharField(max_length=50)
     name = models.CharField(max_length=255)
@@ -59,6 +80,7 @@ class WhatsAppLocationMessage(models.Model):
 # Table for WhatsApp Link Message
 class WhatsAppLinkMessage(models.Model):
     id = models.AutoField(primary_key=True)
+    language = models.ForeignKey(Language, on_delete=models.PROTECT)
     text = models.TextField()
     url = models.URLField()
     display_text = models.CharField(max_length=255)

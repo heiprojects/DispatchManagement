@@ -14,6 +14,7 @@ class Agent(models.Model):
     date_of_birth = models.DateField(null=False)
     station = models.ForeignKey(Station, on_delete=models.PROTECT, null=False)
     role = models.ForeignKey(Roles, on_delete=models.PROTECT, null=False)
+    is_busy = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True, null=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
