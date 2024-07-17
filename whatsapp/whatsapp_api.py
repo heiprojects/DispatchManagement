@@ -265,25 +265,16 @@ def send_whatsapp_reply_list_message(question_type: str, wa_id: str, body: str, 
     return r.json()
 
 
-def send_whatsapp_buttons_message(question_type: str, wa_id: str, body: str, footer: str, buttons: list[str],
-                                  ids_suffix: list[str], button_message: str, max_length=1024):
-    if len(body) + len(f"\n\n{button_message}") >= max_length:
-        send_whatsapp_message(wa_id, body)
-        message = button_message
-    else:
-        message = body
+def send_whatsapp_buttons_message(wa_id: str, title: str, message: str, footer: str, buttonsConfig: list):
 
     API_ENDPOINT = f"{WHATSAPP_API_ENDPOINT}/messages"
 
-    buttonsConfig: list = []
-    for idx, button in enumerate(buttons):
-        buttonsConfig.append({
-            "type": "reply",
-            "reply": {"id": f"{question_type}_{ids_suffix[idx]}", "title": button}
-        })
-
     config = {
         "type": "button",
+        "header": {
+            "type": "text",
+            "text": title
+        },
         "footer": {"text": footer},
         "body": {"text": message},
         "action": {
@@ -293,6 +284,7 @@ def send_whatsapp_buttons_message(question_type: str, wa_id: str, body: str, foo
 
     data = {
         "messaging_product": "whatsapp",
+        "recipient_type": "individual",
         "to": wa_id,
         "type": "interactive",
         "interactive": config,

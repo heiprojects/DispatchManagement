@@ -36,7 +36,7 @@ class WhatsAppButtonsMessage(models.Model):
 class WhatsAppButtonsMessageButtons(models.Model):
     id = models.AutoField(primary_key=True)
     message = models.ForeignKey(WhatsAppButtonsMessage, on_delete=models.PROTECT)
-    button_flow = models.ForeignKey(MessageButtonFlow, on_delete=models.PROTECT)
+    button_flow = models.ForeignKey(MessageButtonFlow, on_delete=models.PROTECT, related_name='buttons_message_button_link')
 
 
 # Table for WhatsApp Audio Message
