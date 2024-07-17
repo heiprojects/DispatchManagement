@@ -8,20 +8,18 @@ class Roles(Enum):
     DRIVER = 'Driver'
     CHW_L = 'CHW_L'
     CHW_A = 'CHW_A'
-    CHW_L_D = 'CHW_L_D'
-    CHW_A_D = 'CHW_A_D'
 
 def potential_candidates(schedule_datetime: datetime) -> Tuple[List[Agent], List[Agent], List[Agent], List[Agent], List[Agent], List[Agent]]:
     on_schedule = get_agents_on_schedule(schedule_datetime)
     non_schedule = get_agents_without_schedule()
 
-    drivers_on_schedule = [agent for agent in on_schedule if agent.role.role in [Roles.DRIVER.value, Roles.CHW_A_D.value, Roles.CHW_L_D.value]]
-    leaders_on_schedule = [agent for agent in on_schedule if agent.role.role in [Roles.CHW_L.value, Roles.CHW_L_D.value]]
-    assistants_on_schedule = [agent for agent in on_schedule if agent.role.role in [Roles.CHW_A.value, Roles.CHW_A_D.value]]
+    drivers_on_schedule = [agent for agent in on_schedule if agent.has_car_available]
+    leaders_on_schedule = [agent for agent in on_schedule if agent.role.role == Roles.CHW_L.value]
+    assistants_on_schedule = [agent for agent in on_schedule if agent.role.role == Roles.CHW_A.value]
 
-    drivers_non_schedule = [agent for agent in non_schedule if agent.role.role in [Roles.DRIVER.value, Roles.CHW_A_D.value, Roles.CHW_L_D.value]]
-    leaders_non_schedule = [agent for agent in non_schedule if agent.role.role in [Roles.CHW_L.value, Roles.CHW_L_D.value]]
-    assistants_non_schedule = [agent for agent in non_schedule if agent.role.role in [Roles.CHW_A.value, Roles.CHW_A_D.value]]
+    drivers_non_schedule = [agent for agent in non_schedule if agent.has_car_available]
+    leaders_non_schedule = [agent for agent in non_schedule if agent.role.role == Roles.CHW_L.value]
+    assistants_non_schedule = [agent for agent in non_schedule if agent.role.role == Roles.CHW_A.value]
 
     return drivers_on_schedule, leaders_on_schedule, assistants_on_schedule, drivers_non_schedule, leaders_non_schedule, assistants_non_schedule
 

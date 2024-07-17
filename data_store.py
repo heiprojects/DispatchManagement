@@ -19,6 +19,10 @@ class MessageTypes(Enum):
     TEMPLATE = 'template'
 
 
+from datetime import datetime
+from typing import List
+from app.models import Agent, Schedule
+
 def get_agents_on_schedule(schedule_datetime: datetime) -> List[Agent]:
     day_of_week = schedule_datetime.strftime('%A').capitalize()
     schedule_time = schedule_datetime.time()
@@ -33,7 +37,6 @@ def get_agents_on_schedule(schedule_datetime: datetime) -> List[Agent]:
 
     return agents
 
-
 def get_agents_without_schedule() -> List[Agent]:
     agents_without_schedule = Agent.objects.filter(
         is_active=True,
@@ -44,7 +47,6 @@ def get_agents_without_schedule() -> List[Agent]:
 
     return list(agents_without_schedule)
 
-
 def get_all_agents() -> List[Agent]:
     all_agents = Agent.objects.filter(is_active=True, is_busy=False)
     return list(all_agents)
@@ -54,7 +56,6 @@ def send_event_message_code(agent_id):
     agent = Agent.objects.get(id=agent_id)
 
     message_type = AgentEventMessageCode.objects.get(agent=agent_id).message_code.message_type.name
-    print(f"Message Type: {message_type}")
     footer = AgentEventMessageCode.objects.get(agent=agent_id).message_code.code
     button_flows = AgentEventMessageCode.objects.get(agent=agent_id).message_code.message_code_roles_link.get(
         roles=agent.role.id).message_buttons_flow_link.all()
@@ -83,3 +84,6 @@ def send_event_message_code(agent_id):
 
         if message_type == MessageTypes.LINK.value:
             None
+
+
+send_event_message_code(1)
