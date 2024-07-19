@@ -20,7 +20,7 @@ def unload_fixture(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("app", "0007_agenteventstatus_agentinstrumentevent"),
+        ("app", "0003_load_fixtures"),
     ]
 
     operations = [
