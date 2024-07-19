@@ -1,0 +1,327 @@
+[
+{
+  "model": "whatsapp.language",
+  "pk": 1,
+  "fields": {
+    "language": "ar"
+  }
+},
+{
+  "model": "whatsapp.interventiontype",
+  "pk": 1,
+  "fields": {
+    "name": "dispatching"
+  }
+},
+{
+  "model": "whatsapp.interventiontype",
+  "pk": 2,
+  "fields": {
+    "name": "pre-arrival"
+  }
+},
+{
+  "model": "whatsapp.interventiontype",
+  "pk": 3,
+  "fields": {
+    "name": "primary-assessment"
+  }
+},
+{
+  "model": "whatsapp.messagebutton",
+  "pk": 1,
+  "fields": {
+    "name": "Done"
+  }
+},
+{
+  "model": "whatsapp.messagebutton",
+  "pk": 2,
+  "fields": {
+    "name": "Yes"
+  }
+},
+{
+  "model": "whatsapp.messagebutton",
+  "pk": 3,
+  "fields": {
+    "name": "No"
+  }
+},
+{
+  "model": "whatsapp.messagebutton",
+  "pk": 4,
+  "fields": {
+    "name": "Trauma"
+  }
+},
+{
+  "model": "whatsapp.messagebutton",
+  "pk": 5,
+  "fields": {
+    "name": "Medical"
+  }
+},
+{
+  "model": "whatsapp.messagebutton",
+  "pk": 6,
+  "fields": {
+    "name": "Wound Care"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 1,
+  "fields": {
+    "name": "reply_list"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 2,
+  "fields": {
+    "name": "message_buttons"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 3,
+  "fields": {
+    "name": "audio"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 4,
+  "fields": {
+    "name": "template"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 5,
+  "fields": {
+    "name": "request_location"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 6,
+  "fields": {
+    "name": "send_location"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 7,
+  "fields": {
+    "name": "link"
+  }
+},
+{
+  "model": "whatsapp.messagetype",
+  "pk": 8,
+  "fields": {
+    "name": "message_text"
+  }
+},
+{
+  "model": "whatsapp.messagecode",
+  "pk": 1,
+  "fields": {
+    "code": "wear_gloves",
+    "intervention_type": 2,
+    "message_type": 2
+  }
+},
+{
+  "model": "whatsapp.messagecode",
+  "pk": 2,
+  "fields": {
+    "code": "wear_paper_mask",
+    "intervention_type": 2,
+    "message_type": 2
+  }
+},
+{
+  "model": "whatsapp.messagecode",
+  "pk": 3,
+  "fields": {
+    "code": "scene_safety",
+    "intervention_type": 2,
+    "message_type": 2
+  }
+},
+{
+  "model": "whatsapp.messagecode",
+  "pk": 4,
+  "fields": {
+    "code": "event_type",
+    "intervention_type": 2,
+    "message_type": 2
+  }
+},
+{
+  "model": "whatsapp.messagecode",
+  "pk": 5,
+  "fields": {
+    "code": "mias",
+    "intervention_type": 2,
+    "message_type": 2
+  }
+},
+{
+  "model": "whatsapp.messagecode",
+  "pk": 8,
+  "fields": {
+    "code": "general-impression",
+    "intervention_type": 3,
+    "message_type": 1
+  }
+},
+{
+  "model": "whatsapp.messagecoderoles",
+  "pk": 1,
+  "fields": {
+    "message_code": 1,
+    "roles": 3
+  }
+},
+{
+  "model": "whatsapp.messagecoderoles",
+  "pk": 3,
+  "fields": {
+    "message_code": 2,
+    "roles": 3
+  }
+},
+{
+  "model": "whatsapp.messagecoderoles",
+  "pk": 4,
+  "fields": {
+    "message_code": 3,
+    "roles": 3
+  }
+},
+{
+  "model": "whatsapp.messagecoderoles",
+  "pk": 8,
+  "fields": {
+    "message_code": 4,
+    "roles": 3
+  }
+},
+{
+  "model": "whatsapp.messagebuttonflow",
+  "pk": 1,
+  "fields": {
+    "message_code_roles": 1,
+    "message_button": 1,
+    "ids_suffix": 2
+  }
+},
+{
+  "model": "whatsapp.messagebuttonflow",
+  "pk": 3,
+  "fields": {
+    "message_code_roles": 3,
+    "message_button": 2,
+    "ids_suffix": 3
+  }
+},
+{
+  "model": "whatsapp.messagebuttonflow",
+  "pk": 4,
+  "fields": {
+    "message_code_roles": 3,
+    "message_button": 3,
+    "ids_suffix": 3
+  }
+},
+{
+  "model": "whatsapp.messagebuttonflow",
+  "pk": 8,
+  "fields": {
+    "message_code_roles": 4,
+    "message_button": 1,
+    "ids_suffix": 4
+  }
+},
+{
+  "model": "whatsapp.messagebuttonflow",
+  "pk": 10,
+  "fields": {
+    "message_code_roles": 8,
+    "message_button": 4,
+    "ids_suffix": 5
+  }
+},
+{
+  "model": "whatsapp.messagebuttonflow",
+  "pk": 13,
+  "fields": {
+    "message_code_roles": 8,
+    "message_button": 5,
+    "ids_suffix": 8
+  }
+},
+{
+  "model": "whatsapp.whatsappbuttonsmessage",
+  "pk": 1,
+  "fields": {
+    "language": 1,
+    "title": "PPE-Gloves",
+    "body": "Please remember to wear gloves while on duty to ensure both your safety and the safety of those you are assisting."
+  }
+},
+{
+  "model": "whatsapp.whatsappbuttonsmessage",
+  "pk": 2,
+  "fields": {
+    "language": 1,
+    "title": "PPE-Mask",
+    "body": "Please make sure to wear a mask when dealing with cases of contagious diseases to protect yourself and others from potential infection."
+  }
+},
+{
+  "model": "whatsapp.whatsappbuttonsmessage",
+  "pk": 3,
+  "fields": {
+    "language": 1,
+    "title": "Ensure Scene Safety",
+    "body": "Please ensure that the scene is safe before proceeding with any actions. Your safety is our top priority."
+  }
+},
+{
+  "model": "whatsapp.whatsappbuttonsmessagebuttons",
+  "pk": 1,
+  "fields": {
+    "message": 1,
+    "button_flow": 1
+  }
+},
+{
+  "model": "whatsapp.whatsappbuttonsmessagebuttons",
+  "pk": 3,
+  "fields": {
+    "message": 2,
+    "button_flow": 3
+  }
+},
+{
+  "model": "whatsapp.whatsappbuttonsmessagebuttons",
+  "pk": 4,
+  "fields": {
+    "message": 2,
+    "button_flow": 4
+  }
+},
+{
+  "model": "whatsapp.whatsappbuttonsmessagebuttons",
+  "pk": 7,
+  "fields": {
+    "message": 3,
+    "button_flow": 8
+  }
+}
+]

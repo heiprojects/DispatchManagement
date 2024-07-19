@@ -1,0 +1,565 @@
+[
+{
+  "model": "app.roles",
+  "pk": 1,
+  "fields": {
+    "role": "Nurse"
+  }
+},
+{
+  "model": "app.roles",
+  "pk": 2,
+  "fields": {
+    "role": "Driver"
+  }
+},
+{
+  "model": "app.roles",
+  "pk": 3,
+  "fields": {
+    "role": "CHW_L"
+  }
+},
+{
+  "model": "app.roles",
+  "pk": 4,
+  "fields": {
+    "role": "CHW_A"
+  }
+},
+{
+  "model": "app.station",
+  "pk": 1,
+  "fields": {
+    "name": "Sin El Fil Municipality",
+    "location": "https://maps.app.goo.gl/caySF1Ueds9biZNF7",
+    "is_active": true
+  }
+},
+{
+  "model": "app.admin",
+  "pk": 1,
+  "fields": {
+    "username": "SEF_Admin",
+    "password": "123",
+    "role": 1,
+    "station": 1,
+    "is_active": true,
+    "created_at": "2024-06-16T19:02:52.694Z",
+    "updated_at": "2024-06-16T19:02:52.694Z"
+  }
+},
+{
+  "model": "app.genders",
+  "pk": 1,
+  "fields": {
+    "gender": "male"
+  }
+},
+{
+  "model": "app.genders",
+  "pk": 2,
+  "fields": {
+    "gender": "female"
+  }
+},
+{
+  "model": "app.agent",
+  "pk": 1,
+  "fields": {
+    "admin": 1,
+    "name": "Chris",
+    "phone": "96176577786",
+    "gender": 1,
+    "date_of_birth": "2024-07-16",
+    "station": 1,
+    "role": 3,
+    "has_car_available": false,
+    "is_busy": false,
+    "is_active": true,
+    "created_at": "2024-07-16T18:03:14Z",
+    "updated_at": "2024-07-16T18:03:14Z"
+  }
+},
+{
+  "model": "app.agent",
+  "pk": 2,
+  "fields": {
+    "admin": 1,
+    "name": "Michelle",
+    "phone": "96171410627",
+    "gender": 1,
+    "date_of_birth": "2024-07-16",
+    "station": 1,
+    "role": 3,
+    "has_car_available": false,
+    "is_busy": false,
+    "is_active": true,
+    "created_at": "2024-07-16T18:03:14Z",
+    "updated_at": "2024-07-16T18:03:14Z"
+  }
+},
+{
+  "model": "app.agent",
+  "pk": 3,
+  "fields": {
+    "admin": 1,
+    "name": "Jihane",
+    "phone": "12312312",
+    "gender": 1,
+    "date_of_birth": "2024-07-16",
+    "station": 1,
+    "role": 4,
+    "has_car_available": false,
+    "is_busy": false,
+    "is_active": true,
+    "created_at": "2024-07-16T18:03:14Z",
+    "updated_at": "2024-07-16T18:03:14Z"
+  }
+},
+{
+  "model": "app.agent",
+  "pk": 4,
+  "fields": {
+    "admin": 1,
+    "name": "Julia",
+    "phone": "12312312",
+    "gender": 1,
+    "date_of_birth": "2024-07-16",
+    "station": 1,
+    "role": 2,
+    "has_car_available": false,
+    "is_busy": false,
+    "is_active": true,
+    "created_at": "2024-07-16T18:03:14Z",
+    "updated_at": "2024-07-16T18:03:14Z"
+  }
+},
+{
+  "model": "app.agent",
+  "pk": 5,
+  "fields": {
+    "admin": 1,
+    "name": "Nabil",
+    "phone": "12312312",
+    "gender": 1,
+    "date_of_birth": "2024-07-16",
+    "station": 1,
+    "role": 2,
+    "has_car_available": false,
+    "is_busy": false,
+    "is_active": true,
+    "created_at": "2024-07-16T18:03:14Z",
+    "updated_at": "2024-07-16T18:03:14Z"
+  }
+},
+{
+  "model": "app.category",
+  "pk": 1,
+  "fields": {
+    "type": "Health Information Awareness"
+  }
+},
+{
+  "model": "app.eventstatustype",
+  "pk": 1,
+  "fields": {
+    "name": "requested"
+  }
+},
+{
+  "model": "app.eventstatustype",
+  "pk": 2,
+  "fields": {
+    "name": "active"
+  }
+},
+{
+  "model": "app.eventstatustype",
+  "pk": 3,
+  "fields": {
+    "name": "finished"
+  }
+},
+{
+  "model": "app.eventstatustype",
+  "pk": 4,
+  "fields": {
+    "name": "canceled"
+  }
+},
+{
+  "model": "app.eventstatustype",
+  "pk": 5,
+  "fields": {
+    "name": "unsupported"
+  }
+},
+{
+  "model": "app.patient",
+  "pk": 1,
+  "fields": {
+    "admin": 1,
+    "name": "Jade Forman",
+    "date_of_birth": "1955-01-01",
+    "location": "https://maps.app.goo.gl/X7VmaZ4Tscu5J4S39",
+    "is_active": true,
+    "created_at": "2024-06-16T19:06:20.102Z",
+    "updated_at": "2024-07-09T08:47:48.917Z"
+  }
+},
+{
+  "model": "app.patient",
+  "pk": 2,
+  "fields": {
+    "admin": 1,
+    "name": "johny",
+    "date_of_birth": "1999-08-01",
+    "location": "https://maps.app.goo.gl/X7VmaZ4Tscu5J4S39",
+    "is_active": true,
+    "created_at": "2024-07-02T15:27:52.817Z",
+    "updated_at": "2024-07-10T18:53:49.604Z"
+  }
+},
+{
+  "model": "app.patient",
+  "pk": 3,
+  "fields": {
+    "admin": 1,
+    "name": "johny",
+    "date_of_birth": "1999-06-01",
+    "location": "https://maps.app.goo.gl/X7VmaZ4Tscu5J4S39",
+    "is_active": true,
+    "created_at": "2024-07-02T15:28:11.475Z",
+    "updated_at": "2024-07-10T18:52:34.123Z"
+  }
+},
+{
+  "model": "app.patient",
+  "pk": 4,
+  "fields": {
+    "admin": 1,
+    "name": "johny",
+    "date_of_birth": "1998-09-08",
+    "location": "https://maps.app.goo.gl/FVp6Vyhu4ruH2nrh9",
+    "is_active": true,
+    "created_at": "2024-07-02T15:28:32.263Z",
+    "updated_at": "2024-07-10T18:50:17.651Z"
+  }
+},
+{
+  "model": "app.patient",
+  "pk": 5,
+  "fields": {
+    "admin": 1,
+    "name": "kamil",
+    "date_of_birth": "1999-06-01",
+    "location": "https://maps.app.goo.gl/FVp6Vyhu4ruH2nrh9",
+    "is_active": true,
+    "created_at": "2024-07-10T18:48:40.212Z",
+    "updated_at": "2024-07-10T18:48:40.212Z"
+  }
+},
+{
+  "model": "app.event",
+  "pk": 2,
+  "fields": {
+    "admin": 1,
+    "patient": 1,
+    "category": 1,
+    "event_status": 1,
+    "time": "2024-07-02T21:37:00Z",
+    "is_deleted": true,
+    "created_at": "2024-07-02T12:37:31.863Z",
+    "updated_at": "2024-07-17T18:14:26.896Z"
+  }
+},
+{
+  "model": "app.daysofweek",
+  "pk": 1,
+  "fields": {
+    "name": "Monday"
+  }
+},
+{
+  "model": "app.daysofweek",
+  "pk": 2,
+  "fields": {
+    "name": "Tuesday"
+  }
+},
+{
+  "model": "app.daysofweek",
+  "pk": 3,
+  "fields": {
+    "name": "Wednesday"
+  }
+},
+{
+  "model": "app.daysofweek",
+  "pk": 4,
+  "fields": {
+    "name": "Thursday"
+  }
+},
+{
+  "model": "app.daysofweek",
+  "pk": 5,
+  "fields": {
+    "name": "Friday"
+  }
+},
+{
+  "model": "app.daysofweek",
+  "pk": 6,
+  "fields": {
+    "name": "Saturday"
+  }
+},
+{
+  "model": "app.daysofweek",
+  "pk": 7,
+  "fields": {
+    "name": "Sunday"
+  }
+},
+{
+  "model": "app.agenteventstatustype",
+  "pk": 1,
+  "fields": {
+    "name": "requested"
+  }
+},
+{
+  "model": "app.agenteventstatustype",
+  "pk": 2,
+  "fields": {
+    "name": "confirmed"
+  }
+},
+{
+  "model": "app.agenteventstatustype",
+  "pk": 3,
+  "fields": {
+    "name": "declined"
+  }
+},
+{
+  "model": "app.agenteventstatustype",
+  "pk": 4,
+  "fields": {
+    "name": "required"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 1,
+  "fields": {
+    "admin": 1,
+    "name": "Oxygen Mask",
+    "quantity": 5,
+    "station": 1,
+    "is_deleted": true,
+    "created_at": "2024-06-16T19:08:47.298Z",
+    "updated_at": "2024-06-28T16:53:02.098Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 2,
+  "fields": {
+    "admin": 1,
+    "name": "Patches",
+    "quantity": 4,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-06-16T19:08:50.470Z",
+    "updated_at": "2024-07-09T20:39:28.910Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 3,
+  "fields": {
+    "admin": 1,
+    "name": "gloves",
+    "quantity": 10,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:39:07.504Z",
+    "updated_at": "2024-07-09T20:39:13.669Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 4,
+  "fields": {
+    "admin": 1,
+    "name": "masks",
+    "quantity": 20,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:42:35.022Z",
+    "updated_at": "2024-07-09T20:42:35.022Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 5,
+  "fields": {
+    "admin": 1,
+    "name": "Hazmat Suit",
+    "quantity": 2,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:42:48.139Z",
+    "updated_at": "2024-07-09T20:42:48.139Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 6,
+  "fields": {
+    "admin": 1,
+    "name": "Helmets",
+    "quantity": 12,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:43:05.813Z",
+    "updated_at": "2024-07-09T20:43:05.813Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 7,
+  "fields": {
+    "admin": 1,
+    "name": "Wrench",
+    "quantity": 4,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:43:26.346Z",
+    "updated_at": "2024-07-09T20:43:26.346Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 8,
+  "fields": {
+    "admin": 1,
+    "name": "Saw",
+    "quantity": 0,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:43:32.233Z",
+    "updated_at": "2024-07-11T16:34:44.613Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 9,
+  "fields": {
+    "admin": 1,
+    "name": "Hammer",
+    "quantity": 1,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:43:43.391Z",
+    "updated_at": "2024-07-09T20:43:43.391Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 10,
+  "fields": {
+    "admin": 1,
+    "name": "Bags",
+    "quantity": 5,
+    "station": 1,
+    "is_deleted": true,
+    "created_at": "2024-07-09T20:43:51.322Z",
+    "updated_at": "2024-07-09T20:53:57.476Z"
+  }
+},
+{
+  "model": "app.instrument",
+  "pk": 11,
+  "fields": {
+    "admin": 1,
+    "name": "Walkie-Talkie",
+    "quantity": 6,
+    "station": 1,
+    "is_deleted": false,
+    "created_at": "2024-07-09T20:44:10.580Z",
+    "updated_at": "2024-07-09T20:44:10.580Z"
+  }
+},
+{
+  "model": "app.schedule",
+  "pk": 1,
+  "fields": {
+    "agent": 5,
+    "day_of_week": 2,
+    "start_time": "08:00:00",
+    "end_time": "23:24:53"
+  }
+},
+{
+  "model": "app.schedule",
+  "pk": 2,
+  "fields": {
+    "agent": 1,
+    "day_of_week": 3,
+    "start_time": "08:00:00",
+    "end_time": "23:24:53"
+  }
+},
+{
+  "model": "app.eventcasetype",
+  "pk": 1,
+  "fields": {
+    "name": "Cardio-Respiratory Arrest"
+  }
+},
+{
+  "model": "app.eventcasetype",
+  "pk": 2,
+  "fields": {
+    "name": "Asthma Crisis"
+  }
+},
+{
+  "model": "app.eventcase",
+  "pk": 1,
+  "fields": {
+    "event": 2,
+    "case": 1
+  }
+},
+{
+  "model": "app.eventcase",
+  "pk": 2,
+  "fields": {
+    "event": 2,
+    "case": 2
+  }
+},
+{
+  "model": "app.agenteventmessagecode",
+  "pk": 1,
+  "fields": {
+    "event": 2,
+    "agent": 1,
+    "message_code": 2
+  }
+},
+{
+  "model": "app.agenteventmessagecode",
+  "pk": 2,
+  "fields": {
+    "event": 2,
+    "agent": 2,
+    "message_code": 3
+  }
+}
+]

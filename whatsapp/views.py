@@ -7,6 +7,94 @@ from .tasks import schedule_whatsapp_initial_trigger
 from whatsapp.whatsapp_api import get_phone_number_id_from_payload
 from logger import logger
 
+from rest_framework import viewsets
+from .models import (
+    InterventionType, MessageButton, MessageType, MessageCode, MessageCodeRoles,
+    MessageButtonFlow, WhatsAppTextMessage, WhatsAppReplyListMessage,
+    WhatsAppReplyListMessageButtons, WhatsAppButtonsMessage,
+    WhatsAppButtonsMessageButtons, WhatsAppAudioMessage,
+    WhatsAppTemplateMessage, WhatsAppLocationRequestMessage,
+    WhatsAppLocationMessage, WhatsAppLinkMessage, Language
+)
+from .serializers import (
+    InterventionTypeSerializer, MessageButtonSerializer, MessageTypeSerializer,
+    MessageCodeSerializer, MessageCodeRolesSerializer, MessageButtonFlowSerializer,
+    WhatsAppTextMessageSerializer, WhatsAppReplyListMessageSerializer,
+    WhatsAppReplyListMessageButtonsSerializer, WhatsAppButtonsMessageSerializer,
+    WhatsAppButtonsMessageButtonsSerializer, WhatsAppAudioMessageSerializer,
+    WhatsAppTemplateMessageSerializer, WhatsAppLocationRequestMessageSerializer,
+    WhatsAppLocationMessageSerializer, WhatsAppLinkMessageSerializer, LanguageSerializer
+)
+
+class InterventionTypeViewSet(viewsets.ModelViewSet):
+    queryset = InterventionType.objects.all()
+    serializer_class = InterventionTypeSerializer
+
+class MessageButtonViewSet(viewsets.ModelViewSet):
+    queryset = MessageButton.objects.all()
+    serializer_class = MessageButtonSerializer
+
+class MessageTypeViewSet(viewsets.ModelViewSet):
+    queryset = MessageType.objects.all()
+    serializer_class = MessageTypeSerializer
+
+class MessageCodeViewSet(viewsets.ModelViewSet):
+    queryset = MessageCode.objects.all().select_related('intervention_type', 'message_type')
+    serializer_class = MessageCodeSerializer
+
+class MessageCodeRolesViewSet(viewsets.ModelViewSet):
+    queryset = MessageCodeRoles.objects.all().select_related('message_code', 'roles')
+    serializer_class = MessageCodeRolesSerializer
+
+class MessageButtonFlowViewSet(viewsets.ModelViewSet):
+    queryset = MessageButtonFlow.objects.all().select_related('message_code_roles', 'message_button', 'ids_suffix')
+    serializer_class = MessageButtonFlowSerializer
+
+class WhatsAppTextMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppTextMessage.objects.all().select_related('language')
+    serializer_class = WhatsAppTextMessageSerializer
+
+class WhatsAppReplyListMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppReplyListMessage.objects.all().select_related('language')
+    serializer_class = WhatsAppReplyListMessageSerializer
+
+class WhatsAppReplyListMessageButtonsViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppReplyListMessageButtons.objects.all().select_related('message', 'button_flow')
+    serializer_class = WhatsAppReplyListMessageButtonsSerializer
+
+class WhatsAppButtonsMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppButtonsMessage.objects.all().select_related('language')
+    serializer_class = WhatsAppButtonsMessageSerializer
+
+class WhatsAppButtonsMessageButtonsViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppButtonsMessageButtons.objects.all()
+    serializer_class = WhatsAppButtonsMessageButtonsSerializer
+
+class WhatsAppAudioMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppAudioMessage.objects.all().select_related('language')
+    serializer_class = WhatsAppAudioMessageSerializer
+
+class WhatsAppTemplateMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppTemplateMessage.objects.all().select_related('language_code')
+    serializer_class = WhatsAppTemplateMessageSerializer
+
+class WhatsAppLocationRequestMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppLocationRequestMessage.objects.all().select_related('language')
+    serializer_class = WhatsAppLocationRequestMessageSerializer
+
+class WhatsAppLocationMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppLocationMessage.objects.all().select_related('language')
+    serializer_class = WhatsAppLocationMessageSerializer
+
+class WhatsAppLinkMessageViewSet(viewsets.ModelViewSet):
+    queryset = WhatsAppLinkMessage.objects.all().select_related('language')
+    serializer_class = WhatsAppLinkMessageSerializer
+
+class LanguageViewSet(viewsets.ModelViewSet):
+    queryset = Language.objects.all()
+    serializer_class = LanguageSerializer
+
+
 def index(request: HttpRequest) -> HttpResponse:
     """Handles incoming requests."""
     if request.method == "POST":

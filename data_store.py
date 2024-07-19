@@ -82,8 +82,29 @@ def send_event_message_code(agent_id):
         send_whatsapp_buttons_message(wa_id=agent.phone, title=title, message=body, footer=footer,
                                             buttonsConfig=buttons_list)
 
-        if message_type == MessageTypes.LINK.value:
-            None
+    elif message_type == MessageTypes.REPLY_LIST.value:
+
+        buttons_list = []
+        for button_flow in button_flows:
+            ids_suffix_id = f"{button_flow.ids_suffix.code}_{button_flow.id}"
+            button_name = button_flow.message_button.name
+
+            buttons_list.append({
+                "type": "reply",
+                "reply": {
+                    "id": f"{ids_suffix_id}",
+                    "title": button_name
+                }
+            })
+
+        message = button_flows[0].buttons_message_button_link.first().message
+        body = message.body
+        title = message.title
+
+        from whatsapp.whatsapp_api import send_whatsapp_buttons_message
+        send_whatsapp_buttons_message(wa_id=agent.phone, title=title, message=body, footer=footer,
+                                      buttonsConfig=buttons_list)
+
 
 
 send_event_message_code(1)
