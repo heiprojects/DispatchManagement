@@ -61,7 +61,7 @@ class WhatsAppReplyListMessageSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = WhatsAppReplyListMessage
-        fields = ['id', 'language', 'language_name', 'body', 'footer']
+        fields = ['id', 'language', 'language_name', 'title', 'body', 'list_title']
 
 class WhatsAppReplyListMessageButtonsSerializer(serializers.ModelSerializer):
     message_body = serializers.CharField(source='message.body', read_only=True)

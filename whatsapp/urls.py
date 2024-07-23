@@ -33,6 +33,6 @@ router.register(r'whatsapp-link-messages', WhatsAppLinkMessageViewSet)
 router.register(r'languages', LanguageViewSet)
 
 urlpatterns = [
-    # path('/api/', include(router.urls), name="api"),
+    path('/api/', include(router.urls), name="api"),
     path("", views.index, name="whatsapp"),
 ]

@@ -6,9 +6,12 @@ from .message_buttons_flow import MessageButtonFlow
 # Table for Whatsapp Message
 class WhatsAppTextMessage(models.Model):
     id = models.AutoField(primary_key=True)
+    title = models.TextField(null=True)
     language = models.ForeignKey(Language, on_delete=models.PROTECT)
     body = models.CharField(max_length=255)
 
+    def __str(self):
+        return f"{self.language.language} - {self.title}"
 
 
 # Table for WhatsApp Reply List Message
@@ -17,13 +20,16 @@ class WhatsAppReplyListMessage(models.Model):
     language = models.ForeignKey(Language, on_delete=models.PROTECT)
     title = models.TextField(null=True)
     body = models.TextField()
+    list_title = models.TextField()
 
+    def __str__(self):
+        return f"{self.language.language} - {self.title}"
 
 
 class WhatsAppReplyListMessageButtons(models.Model):
     id = models.AutoField(primary_key=True)
     message = models.ForeignKey(WhatsAppReplyListMessage, on_delete=models.PROTECT)
-    button_flow = models.ForeignKey(MessageButtonFlow, on_delete=models.PROTECT)
+    button_flow = models.ForeignKey(MessageButtonFlow, on_delete=models.PROTECT, related_name='reply_list_message_button_link')
 
     class Meta:
         constraints = [

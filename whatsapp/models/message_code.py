@@ -10,5 +10,10 @@ class MessageCode(models.Model):
     intervention_type = models.ForeignKey(InterventionType, on_delete=models.PROTECT)
     message_type = models.ForeignKey(MessageType, on_delete=models.PROTECT)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['intervention_type', 'code'], name="unique_messagecode_intervention")
+        ]
+
     def __str__(self):
         return self.code

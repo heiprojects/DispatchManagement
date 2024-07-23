@@ -4,7 +4,7 @@ from typing import List
 from app.models import Agent, Schedule
 from app.models import AgentEventMessageCode
 from whatsapp.models import MessageCode, MessageCodeRoles, MessageType, MessageButtonFlow, MessageButton, \
-    WhatsAppButtonsMessageButtons, WhatsAppButtonsMessage
+    WhatsAppButtonsMessageButtons, WhatsAppButtonsMessage, WhatsAppReplyListMessageButtons, WhatsAppReplyListMessage
 from enum import Enum
 
 
@@ -23,6 +23,7 @@ from datetime import datetime
 from typing import List
 from app.models import Agent, Schedule
 
+
 def get_agents_on_schedule(schedule_datetime: datetime) -> List[Agent]:
     day_of_week = schedule_datetime.strftime('%A').capitalize()
     schedule_time = schedule_datetime.time()
@@ -37,6 +38,7 @@ def get_agents_on_schedule(schedule_datetime: datetime) -> List[Agent]:
 
     return agents
 
+
 def get_agents_without_schedule() -> List[Agent]:
     agents_without_schedule = Agent.objects.filter(
         is_active=True,
@@ -47,6 +49,7 @@ def get_agents_without_schedule() -> List[Agent]:
 
     return list(agents_without_schedule)
 
+
 def get_all_agents() -> List[Agent]:
     all_agents = Agent.objects.filter(is_active=True, is_busy=False)
     return list(all_agents)
@@ -56,55 +59,49 @@ def send_event_message_code(agent_id):
     agent = Agent.objects.get(id=agent_id)
 
     message_type = AgentEventMessageCode.objects.get(agent=agent_id).message_code.message_type.name
-    footer = AgentEventMessageCode.objects.get(agent=agent_id).message_code.code
-    button_flows = AgentEventMessageCode.objects.get(agent=agent_id).message_code.message_code_roles_link.get(
+
+    if message_type in [MessageTypes.MESSAGE_BUTTONS.value,MessageTypes.REPLY_LIST.value]:
+        footer = AgentEventMessageCode.objects.get(agent=agent_id).message_code.code
+        button_flows = AgentEventMessageCode.objects.get(agent=agent_id).message_code.message_code_roles_link.get(
         roles=agent.role.id).message_buttons_flow_link.all()
 
-    if message_type == MessageTypes.MESSAGE_BUTTONS.value:
-        buttons_list = []
-        for button_flow in button_flows:
-            ids_suffix_id = f"{button_flow.ids_suffix.code}_{button_flow.id}"
-            button_name = button_flow.message_button.name
+        if message_type == MessageTypes.MESSAGE_BUTTONS.value:
 
-            buttons_list.append({
-                "type": "reply",
-                "reply": {
-                    "id": f"{ids_suffix_id}",
-                    "title": button_name
-                }
-            })
+            buttons_list = []
+            for button_flow in button_flows:
+                ids_suffix_id = f"{getattr(button_flow.ids_suffix, 'code', 'ended')}_{button_flow.id}"
+                button_name = button_flow.message_button.name
 
-        message = button_flows[0].buttons_message_button_link.first().message
-        body = message.body
-        title = message.title
+                buttons_list.append({
+                    "type": "reply",
+                    "reply": {
+                        "id": f"{ids_suffix_id}",
+                        "title": button_name
+                    }
+                })
 
-        from whatsapp.whatsapp_api import send_whatsapp_buttons_message
-        send_whatsapp_buttons_message(wa_id=agent.phone, title=title, message=body, footer=footer,
-                                            buttonsConfig=buttons_list)
+            message = button_flows[0].buttons_message_button_link.first().message
+            body = message.body
+            title = message.title
 
-    elif message_type == MessageTypes.REPLY_LIST.value:
+            from whatsapp.whatsapp_api import send_whatsapp_buttons_message
+            return send_whatsapp_buttons_message(wa_id=agent.phone, title=title, message=body, footer=footer,
+                                          buttonsConfig=buttons_list)
 
-        buttons_list = []
-        for button_flow in button_flows:
-            ids_suffix_id = f"{button_flow.ids_suffix.code}_{button_flow.id}"
-            button_name = button_flow.message_button.name
+        elif message_type == MessageTypes.REPLY_LIST.value:
 
-            buttons_list.append({
-                "type": "reply",
-                "reply": {
-                    "id": f"{ids_suffix_id}",
-                    "title": button_name
-                }
-            })
+            rowsConfig = []
+            for button_flow in button_flows:
+                rowsConfig.append({"id": f"{button_flow.ids_suffix.code}_{button_flow.id}",
+                                   "title": button_flow.message_button.name}
+                                  )
 
-        message = button_flows[0].buttons_message_button_link.first().message
-        body = message.body
-        title = message.title
+            message: WhatsAppReplyListMessage = button_flows[0].reply_list_message_button_link.first().message
+            body = message.body
+            title = message.title
+            list_title = message.list_title
 
-        from whatsapp.whatsapp_api import send_whatsapp_buttons_message
-        send_whatsapp_buttons_message(wa_id=agent.phone, title=title, message=body, footer=footer,
-                                      buttonsConfig=buttons_list)
+            from whatsapp.whatsapp_api import send_whatsapp_reply_list_message
+            return send_whatsapp_reply_list_message(wa_id=agent.phone,title=title, body=body,footer=footer, buttonTitle=list_title, rowsConfig=rowsConfig)
 
-
-
-send_event_message_code(1)
+print(send_event_message_code(1))

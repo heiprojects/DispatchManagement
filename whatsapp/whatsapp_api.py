@@ -229,16 +229,17 @@ def upload_media(media):
     return r.json()
 
 
-def send_whatsapp_reply_list_message(question_type: str, wa_id: str, body: str, footer: str, buttonTitle: str,
-                                     rows: list[str]):
+def send_whatsapp_reply_list_message(wa_id: str, title: str, body: str, footer: str, buttonTitle: str,
+                                     rowsConfig: list):
     API_ENDPOINT = f"{WHATSAPP_API_ENDPOINT}/messages"
 
-    rowsConfig: list = []
-    for row in rows:
-        rowsConfig.append({"id": f"{question_type}_{row}", "title": row})
 
     config = {
         "type": "list",
+        "header": {
+            "type": "text",
+            "text": title
+        },
         "footer": {"text": footer},
         "body": {"text": body},
         "action": {
