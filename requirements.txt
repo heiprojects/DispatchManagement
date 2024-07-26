@@ -17,6 +17,7 @@ kombu==5.3.7
 mysqlclient==2.2.4
 prompt_toolkit==3.0.47
 PyJWT==2.8.0
+PyMySQL==1.1.1
 python-dateutil==2.9.0.post0
 requests==2.32.3
 requests-toolbelt==1.0.0
