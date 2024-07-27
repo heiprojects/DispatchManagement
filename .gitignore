@@ -8,3 +8,5 @@ config.py
 /nginx/humanitarianengineering_xyz.p7b
 /nginx/humanitarianengineering_xyz.crt
 /nginx/certificates/humanitarianengineering_xyz_chain.crt
+/start_services.sh
+/stop_services.sh
