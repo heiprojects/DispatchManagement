@@ -27,3 +27,7 @@ tzdata==2024.1
 urllib3==2.2.1
 vine==5.1.0
 wcwidth==0.2.13
+cryptography==43.0.0
+flower==2.0.1
+redis==5.0.7
+gevent==24.2.1

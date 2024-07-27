@@ -104,4 +104,4 @@ def send_event_message_code(agent_id):
             from whatsapp.whatsapp_api import send_whatsapp_reply_list_message
             return send_whatsapp_reply_list_message(wa_id=agent.phone,title=title, body=body,footer=footer, buttonTitle=list_title, rowsConfig=rowsConfig)
 
-print(send_event_message_code(1))
+# print(send_event_message_code(1))

@@ -2,6 +2,7 @@
 from celery import shared_task
 import celery
 from logger import logger
+from data_store import send_event_message_code
 
 
 class RetryTask(celery.Task):
@@ -14,8 +15,7 @@ class RetryTask(celery.Task):
 @shared_task(bind=True, base=RetryTask)
 def schedule_whatsapp_initial_trigger(self: celery.Task, jsonPayload: dict):
     try:
-        #function from outside app directory
-        None
+        send_event_message_code(1)
     except Exception as e:
         if self.request.retries == self.max_retries:
             logger.critical(
