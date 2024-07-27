@@ -10,3 +10,4 @@ config.py
 /nginx/certificates/humanitarianengineering_xyz_chain.crt
 /start_services.sh
 /stop_services.sh
+/supervisord.pid

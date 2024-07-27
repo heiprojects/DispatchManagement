@@ -15,20 +15,21 @@ RUN apt-get update && apt-get install -y \
     build-essential \
     pkg-config \
     supervisor \
-    vim  # example of a development tool
-
-# copy project
-COPY . .
+    vim
 
 # install python dependencies
+COPY requirements.txt .
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
 
+# copy project files
+COPY . .
+
 # configure supervisor
-ADD supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # add entrypoint script
-ADD ./entrypoint.sh /entrypoint.sh
+COPY ./entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
