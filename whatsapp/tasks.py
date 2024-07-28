@@ -2,7 +2,7 @@
 from celery import shared_task
 import celery
 from logger import logger
-from data_store import send_event_message_code
+from whatsapp import whatsapp_webhook_helper as WhatsappHelper
 
 
 class RetryTask(celery.Task):
@@ -15,7 +15,7 @@ class RetryTask(celery.Task):
 @shared_task(bind=True, base=RetryTask)
 def schedule_whatsapp_initial_trigger(self: celery.Task, jsonPayload: dict):
     try:
-        send_event_message_code(1)
+        WhatsappHelper.handle_payload_from_whatsapp(jsonPayload)
     except Exception as e:
         if self.request.retries == self.max_retries:
             logger.critical(
@@ -23,4 +23,17 @@ def schedule_whatsapp_initial_trigger(self: celery.Task, jsonPayload: dict):
         else:
             logger.error(
                 f"Did catch retry for exception {e} {self.request.retries}/{self.max_retries} in job: `schedule_whatsapp_initial_trigger`")
+        raise e
+
+@shared_task(bind=True, base=RetryTask)
+def schedule_processing_reply_response(self: celery.Task, wa_id:str):
+    try:
+        WhatsappHelper.send_event_message_code(wa_id)
+    except Exception as e:
+        if self.request.retries == self.max_retries:
+            logger.critical(
+                f"Max retries reached for job `process_reply_response` with params [{wa_id}], will stop retrying.")
+        else:
+            logger.error(
+                f"Did catch retry for exception {e} {self.request.retries}/{self.max_retries} in job: `process_chatbot_response`")
         raise e

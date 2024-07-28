@@ -4,28 +4,9 @@ from whatsapp.whatsapp_api import ReceiveUserInteractionResponse, \
     get_audio
 from dataclasses import dataclass, field
 from typing import List, Optional
-from whatsapp_api import *
-
-@dataclass
-class WhatsAppMessage:
-    message_type: str
-    wa_id: str
-    body: Optional[str] = None
-    footer: Optional[str] = None
-    buttonTitle: Optional[str] = None
-    rows: Optional[List[str]] = field(default_factory=list)
-    buttons: Optional[List[str]] = field(default_factory=list)
-    ids_suffix: Optional[List[str]] = field(default_factory=list)
-    button_message: Optional[str] = None
-    media: Optional[bytes] = None
-    template_name: Optional[str] = None
-    language_code: Optional[str] = None
-    latitude: Optional[str] = None
-    longitude: Optional[str] = None
-    name: Optional[str] = None
-    address: Optional[str] = None
-    url: Optional[str] = None
-    link_display_text: Optional[str] = None
+import whatsapp.tasks as scheduler
+from whatsapp.whatsapp_api import *
+from data_store import *
 
 
 def handle_payload_from_whatsapp(jsonPayload: dict):
@@ -50,34 +31,53 @@ def handle_payload_from_whatsapp(jsonPayload: dict):
             if interactionResponse:
                 logger.info(
                     f"Received reply response for question {interactionResponse.id} from {interactionResponse.wa_id} with answer {interactionResponse.title}")
-                # handle_whatsapp_user_interaction(interactionResponse)
+                scheduler.schedule_processing_reply_response.delay(interactionResponse.wa_id)
 
-def unified_whatsapp_function(message: WhatsAppMessage):
-    if message.message_type == "reply_list":
-        return send_whatsapp_reply_list_message(message.wa_id, message.body, message.footer, message.buttonTitle, message.rows)
-    elif message.message_type == "buttons":
-        return send_whatsapp_buttons_message(message.wa_id, message.body, message.footer, message.buttons, message.ids_suffix, message.button_message)
-    elif message.message_type == "audio":
-        return send_whatsapp_audio_message(message.wa_id, message.media, message.reply_message_id)
-    elif message.message_type == "template":
-        return send_whatsapp_template(message.wa_id, message.template_name, message.language_code, message.template_text, message.scheduled_time)
-    elif message.message_type == "request_location":
-        return request_location(message.wa_id, message.text)
-    elif message.message_type == "send_location":
-        return send_location(message.wa_id, message.latitude, message.longitude, message.name, message.address)
-    elif message.message_type == "link":
-        return send_link(message.wa_id, message.text, message.url, message.display_text)
-    else:
-        raise ValueError(f"Unknown message type: {message.message_type}")
+def send_event_message_code(wa_id):
+    agent = get_agents_from_phone(wa_id)
+    agent_id = agent.id
+    message_type = AgentEventMessageCode.objects.get(agent=agent_id).message_code.message_type.name
 
-# Example usage
-message = WhatsAppMessage(
-    message_type="reply_list",
-    wa_id="123456789",
-    body="Choose an option:",
-    footer="Footer text",
-    buttonTitle="Select",
-    rows=["Option 1", "Option 2"]
-)
+    if message_type in [MessageTypes.MESSAGE_BUTTONS.value,MessageTypes.REPLY_LIST.value]:
+        footer = AgentEventMessageCode.objects.get(agent=agent_id).message_code.code
+        button_flows = AgentEventMessageCode.objects.get(agent=agent_id).message_code.message_code_roles_link.get(
+            roles=agent.role.id).message_buttons_flow_link.all()
 
-unified_whatsapp_function(message)
+        if message_type == MessageTypes.MESSAGE_BUTTONS.value:
+
+            buttons_list = []
+            for button_flow in button_flows:
+                ids_suffix_id = f"{getattr(button_flow.ids_suffix, 'code', 'ended')}_{button_flow.id}"
+                button_name = button_flow.message_button.name
+
+                buttons_list.append({
+                    "type": "reply",
+                    "reply": {
+                        "id": f"{ids_suffix_id}",
+                        "title": button_name
+                    }
+                })
+
+            message = button_flows[0].buttons_message_button_link.first().message
+            body = message.body
+            title = message.title
+
+            from whatsapp.whatsapp_api import send_whatsapp_buttons_message
+            return send_whatsapp_buttons_message(wa_id=agent.phone, title=title, message=body, footer=footer,
+                                                 buttonsConfig=buttons_list)
+
+        elif message_type == MessageTypes.REPLY_LIST.value:
+
+            rowsConfig = []
+            for button_flow in button_flows:
+                rowsConfig.append({"id": f"{button_flow.ids_suffix.code}_{button_flow.id}",
+                                   "title": button_flow.message_button.name}
+                                  )
+
+            message: WhatsAppReplyListMessage = button_flows[0].reply_list_message_button_link.first().message
+            body = message.body
+            title = message.title
+            list_title = message.list_title
+
+            from whatsapp.whatsapp_api import send_whatsapp_reply_list_message
+            send_whatsapp_reply_list_message(wa_id=agent.phone,title=title, body=body,footer=footer, buttonTitle=list_title, rowsConfig=rowsConfig)
