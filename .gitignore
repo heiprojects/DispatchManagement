@@ -11,3 +11,4 @@ config.py
 /start_services.sh
 /stop_services.sh
 /supervisord.pid
+/run_server.sh

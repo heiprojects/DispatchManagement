@@ -12,14 +12,21 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 import os
 from pathlib import Path
 from corsheaders.defaults import default_headers
-
+from config import *
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Celery settings
-CELERY_BROKER_URL = 'redis://redis:6379/0'
-CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
+if DOCKER_DEPLOYED:
+    # Celery settings
+    CELERY_BROKER_URL = 'redis://redis:6379/0'
+    CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
+
+else:
+    # Celery settings
+    CELERY_BROKER_URL = 'redis://127.0.0.1:6379/0'
+    CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379/0'
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
@@ -68,16 +75,9 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    # 'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
 ]
-#
-# CORS_ALLOW_ALL_ORIGINS = True
-#
-# CORS_ALLOW_ALL_HEADERS = True
 
 ROOT_URLCONF = 'server.urls'
 
@@ -103,17 +103,34 @@ WSGI_APPLICATION = 'server.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'OPTIONS': {'charset': 'utf8mb4'},
-        "ENGINE": os.environ.get("SQL_ENGINE", "django.db.backends.sqlite3"),
-        "NAME": os.environ.get("MYSQL_DATABASE", BASE_DIR / "db.sqlite3"),
-        "USER": os.environ.get("MYSQL_USER", "user"),
-        "PASSWORD": os.environ.get("MYSQL_PASSWORD", "password"),
-        "HOST": os.environ.get("SQL_HOST", "localhost"),
-        "PORT": os.environ.get("MYSQL_PORT", "5432"),
+if DOCKER_DEPLOYED:
+
+    DATABASES = {
+        'default': {
+            'OPTIONS': {'charset': 'utf8mb4'},
+            "ENGINE": os.environ.get("SQL_ENGINE", "django.db.backends.sqlite3"),
+            "NAME": os.environ.get("MYSQL_DATABASE", BASE_DIR / "db.sqlite3"),
+            "USER": os.environ.get("MYSQL_USER", "user"),
+            "PASSWORD": os.environ.get("MYSQL_PASSWORD", "password"),
+            "HOST": os.environ.get("SQL_HOST", "db"),
+            "PORT": os.environ.get("MYSQL_PORT", "3306"),
+        }
     }
-}
+
+else:
+
+    DATABASES = {
+        'default': {
+            'OPTIONS': {'charset': 'utf8mb4'},
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": "Dispatch_Management",
+            "USER": "root",
+            "PASSWORD": "Ubuntu123$",
+            "HOST": "127.0.0.1",
+            "PORT": "3307",
+        }
+    }
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators

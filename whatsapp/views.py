@@ -3,8 +3,9 @@ import hmac
 import json
 from django.http import HttpRequest, JsonResponse, HttpResponse, HttpResponseBadRequest
 from config import WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET_KEY, WHATSAPP_PHONE_NUMBER_ID
+import whatsapp.tasks as scheduler
+from .whatsapp_webhook_helper import get_phone_number_id_from_payload
 from .tasks import schedule_whatsapp_initial_trigger
-from whatsapp.whatsapp_api import get_phone_number_id_from_payload
 from logger import logger
 
 from rest_framework import viewsets
@@ -111,16 +112,15 @@ def validate(request: HttpRequest) -> HttpResponse:
         return HttpResponse(status=200, content=challenge)
     return HttpResponseBadRequest(json.dumps({"result": "verification failed"}), content_type="application/json")
 
-def did_receive_message(request: HttpRequest) -> HttpResponse:
-    """Handles incoming messages."""
+def did_receive_message(request: HttpRequest):
     if not validate_phone_number(request):
         return JsonResponse(status=200, data={"result": "Ignoring request for this phone number"})
 
     if not validate_request(payload=request.body, signature=request.headers.get("X-Hub-Signature-256")):
         return JsonResponse(status=401, data={"result": "auth failed"})
 
-    request_json = json.loads(request.body)
-    schedule_whatsapp_initial_trigger.delay(request_json)
+    requestJSON = json.loads(request.body)
+    schedule_whatsapp_initial_trigger(requestJSON)
     return JsonResponse(status=200, data={"result": "Message Received"})
 
 def validate_request(payload: bytes, signature: str) -> bool:

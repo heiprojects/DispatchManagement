@@ -26,9 +26,22 @@ def schedule_whatsapp_initial_trigger(self: celery.Task, jsonPayload: dict):
         raise e
 
 @shared_task(bind=True, base=RetryTask)
-def schedule_processing_reply_response(self: celery.Task, wa_id:str):
+def schedule_processing_reply_response(self: celery.Task, wa_id: str, button_id: str):
     try:
-        WhatsappHelper.send_event_message_code(wa_id)
+        WhatsappHelper.send_event_message_code(wa_id=wa_id, button_suffix=button_id)
+    except Exception as e:
+        if self.request.retries == self.max_retries:
+            logger.critical(
+                f"Max retries reached for job `process_reply_response` with params [{wa_id}], will stop retrying.")
+        else:
+            logger.error(
+                f"Did catch retry for exception {e} {self.request.retries}/{self.max_retries} in job: `process_chatbot_response`")
+        raise e
+
+@shared_task(bind=True, base=RetryTask)
+def schedule_processing_demo(self: celery.Task, wa_id: str):
+    try:
+        WhatsappHelper.send_event_message_code(wa_id=wa_id, button_suffix="wear_gloves")
     except Exception as e:
         if self.request.retries == self.max_retries:
             logger.critical(
