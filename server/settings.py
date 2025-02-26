@@ -50,7 +50,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'app',
-    'whatsapp',
     'rest_framework',
     'rest_framework_simplejwt',
     'corsheaders'
@@ -110,7 +109,7 @@ if DOCKER_DEPLOYED:
             'OPTIONS': {'charset': 'utf8mb4'},
             "ENGINE": os.environ.get("SQL_ENGINE", "django.db.backends.sqlite3"),
             "NAME": os.environ.get("MYSQL_DATABASE", BASE_DIR / "db.sqlite3"),
-            "USER": os.environ.get("MYSQL_USER", "user"),
+            "USER": os.environ.get("MYSQL_USER", "root"),
             "PASSWORD": os.environ.get("MYSQL_PASSWORD", "password"),
             "HOST": os.environ.get("SQL_HOST", "db"),
             "PORT": os.environ.get("MYSQL_PORT", "3306"),

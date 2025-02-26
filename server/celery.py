@@ -11,8 +11,7 @@ app = Celery('server')
 # Using a Redis broker for Celery
 app.config_from_object('django.conf:settings', namespace='CELERY')
 app.conf.task_routes = {
-    'whatsapp.tasks.schedule_whatsapp_initial_trigger': {'queue': 'DispatchManagement.whatsapp.initiator'},
-    'whatsapp.tasks.schedule_processing_*': {'queue': 'DispatchManagement.whatsapp.process'}
+
 }
 app.conf.result_backend = CELERY_RESULT_BACKEND
 # Load task modules from all registered Django app configs.

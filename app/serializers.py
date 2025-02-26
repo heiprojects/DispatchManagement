@@ -7,8 +7,6 @@ from .models.roles import Roles
 from .models.genders import Genders
 from .models.event import Event
 from .models.patient import Patient
-from .models.instrument import Instrument
-from .models.event_case import EventCase
 
 
 class AgentSerializer(serializers.ModelSerializer):
@@ -50,16 +48,4 @@ class EventSerializer(serializers.ModelSerializer):
 class PatientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Patient
-        fields = '__all__'
-
-
-class InstrumentSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Instrument
-        fields = '__all__'
-
-
-class EventCaseSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = EventCase
         fields = '__all__'

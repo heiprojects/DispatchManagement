@@ -26,9 +26,7 @@ router.register(r'roles', RolesViewSet)
 router.register(r'station', StationViewSet)
 router.register(r'genders', GendersViewSet)
 router.register(r'event', EventViewSet)
-router.register(r'instrument', InstrumentViewSet)
 router.register(r'patient', PatientViewSet)
-router.register(r'event-case', EventCaseViewSet)
 
 
 

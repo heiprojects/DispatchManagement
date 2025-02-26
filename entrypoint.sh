@@ -1,13 +1,19 @@
 #!/bin/bash
 
-echo "Migrate the Database at startup of project"
+echo "Running makemigrations and migrating the Database at startup of the project"
 
-# Wait for few minute and run db migration
-while ! python manage.py migrate  2>&1; do
-   echo "Migration is in progress status"
+# Run makemigrations before migrate
+while ! python manage.py makemigrations app 2>&1; do
+   echo "Makemigrations in progress..."
    sleep 3
 done
 
-echo "Django docker is fully configured successfully."
+# Run migrate after makemigrations
+while ! python manage.py migrate 2>&1; do
+   echo "Migration in progress..."
+   sleep 3
+done
+
+echo "Django Docker is fully configured successfully."
 
 exec "$@"

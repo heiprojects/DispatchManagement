@@ -9,6 +9,8 @@ services:
       - .env.dev
     ports:
       - "127.0.0.1:3307:3306"
+    networks:
+      - internal_network
 
   web:
     build: ./
@@ -16,21 +18,29 @@ services:
     volumes:
       - ./:/usr/src/app/
     ports:
-      - "8000:8000"
-      - "5555:5555"
+      - "127.0.0.1:8005:8000"
+      - "127.0.0.1:5555:5555"
     expose:
-      - 8000
+      - 8005
       - 5555
     env_file:
       - ./.env.dev
     depends_on:
       - db
       - redis
+    networks:
+      - shared_network
+      - internal_network
 
   redis:
     image: redis:latest
-
-
+    networks:
+      - internal_network
 
 volumes:
   data:
+
+networks:
+  internal_network:
+  shared_network:
+    external: true

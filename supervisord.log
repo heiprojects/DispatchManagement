@@ -1,0 +1,27 @@
+2025-02-26 02:05:11,926 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-02-26 02:05:11,928 INFO supervisord started with pid 1
+2025-02-26 02:05:12,931 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-02-26 02:05:12,934 INFO spawned: 'whatsapp-process' with pid 13
+2025-02-26 02:05:12,937 INFO spawned: 'flower' with pid 14
+2025-02-26 02:05:12,940 INFO spawned: 'runserver' with pid 15
+2025-02-26 02:05:13,942 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-02-26 02:05:13,942 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-02-26 02:05:13,942 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-02-26 02:05:13,942 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-02-26 02:06:43,200 WARN received SIGTERM indicating exit request
+2025-02-26 02:06:43,201 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-02-26 02:06:43,363 INFO stopped: runserver (exit status 0)
+2025-02-26 02:06:43,618 INFO stopped: flower (exit status 0)
+2025-02-26 02:06:45,646 INFO stopped: whatsapp-process (exit status 0)
+2025-02-26 02:06:46,648 INFO waiting for whatsapp-initiator to die
+2025-02-26 02:06:47,710 INFO stopped: whatsapp-initiator (exit status 0)
+2025-02-26 02:07:07,768 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-02-26 02:07:07,771 INFO supervisord started with pid 1
+2025-02-26 02:07:08,775 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-02-26 02:07:08,778 INFO spawned: 'whatsapp-process' with pid 12
+2025-02-26 02:07:08,780 INFO spawned: 'flower' with pid 13
+2025-02-26 02:07:08,783 INFO spawned: 'runserver' with pid 14
+2025-02-26 02:07:09,786 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-02-26 02:07:09,786 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-02-26 02:07:09,786 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-02-26 02:07:09,786 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
