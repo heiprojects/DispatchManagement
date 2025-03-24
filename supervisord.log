@@ -25,3 +25,444 @@
 2025-02-26 02:07:09,786 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
 2025-02-26 02:07:09,786 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
 2025-02-26 02:07:09,786 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:34:12,286 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 17:34:12,292 INFO supervisord started with pid 1
+2025-03-22 17:34:13,301 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 17:34:13,305 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 17:34:13,314 INFO spawned: 'flower' with pid 13
+2025-03-22 17:34:13,320 INFO spawned: 'runserver' with pid 14
+2025-03-22 17:34:14,322 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:34:14,323 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:34:14,323 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:34:14,323 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:42:49,022 WARN received SIGTERM indicating exit request
+2025-03-22 17:42:49,023 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 17:42:49,173 INFO stopped: runserver (exit status 0)
+2025-03-22 17:42:49,472 INFO stopped: flower (exit status 0)
+2025-03-22 17:42:50,686 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 17:42:52,689 INFO waiting for whatsapp-initiator to die
+2025-03-22 17:42:52,760 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 17:42:57,375 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 17:42:57,378 INFO supervisord started with pid 1
+2025-03-22 17:42:58,384 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 17:42:58,388 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 17:42:58,391 INFO spawned: 'flower' with pid 13
+2025-03-22 17:42:58,401 INFO spawned: 'runserver' with pid 14
+2025-03-22 17:42:59,404 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:42:59,405 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:42:59,406 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:42:59,407 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:46:46,264 WARN received SIGTERM indicating exit request
+2025-03-22 17:46:46,266 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 17:46:46,472 INFO stopped: runserver (exit status 0)
+2025-03-22 17:46:46,790 INFO stopped: flower (exit status 0)
+2025-03-22 17:46:49,052 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 17:46:50,053 INFO waiting for whatsapp-initiator to die
+2025-03-22 17:46:51,023 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 17:47:03,248 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 17:47:03,251 INFO supervisord started with pid 1
+2025-03-22 17:47:04,256 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 17:47:04,260 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 17:47:04,265 INFO spawned: 'flower' with pid 13
+2025-03-22 17:47:04,270 INFO spawned: 'runserver' with pid 14
+2025-03-22 17:47:05,282 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:47:05,282 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:47:05,283 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:47:05,283 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:48:02,088 WARN received SIGTERM indicating exit request
+2025-03-22 17:48:02,091 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 17:48:02,297 INFO stopped: runserver (exit status 0)
+2025-03-22 17:48:02,573 INFO stopped: flower (exit status 0)
+2025-03-22 17:48:05,105 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 17:48:05,106 INFO waiting for whatsapp-initiator to die
+2025-03-22 17:48:07,399 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 17:48:15,573 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 17:48:15,576 INFO supervisord started with pid 1
+2025-03-22 17:48:16,581 INFO spawned: 'whatsapp-initiator' with pid 10
+2025-03-22 17:48:16,585 INFO spawned: 'whatsapp-process' with pid 11
+2025-03-22 17:48:16,587 INFO spawned: 'flower' with pid 12
+2025-03-22 17:48:16,593 INFO spawned: 'runserver' with pid 13
+2025-03-22 17:48:17,597 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:48:17,597 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:48:17,598 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:48:17,598 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:49:30,254 WARN received SIGTERM indicating exit request
+2025-03-22 17:49:30,254 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 17:49:30,435 INFO stopped: runserver (exit status 0)
+2025-03-22 17:49:30,732 INFO stopped: flower (exit status 0)
+2025-03-22 17:49:33,736 INFO waiting for whatsapp-initiator, whatsapp-process to die
+2025-03-22 17:49:33,985 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 17:49:36,990 INFO waiting for whatsapp-initiator to die
+2025-03-22 17:49:37,982 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 17:49:58,232 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 17:49:58,234 INFO supervisord started with pid 1
+2025-03-22 17:49:59,239 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 17:49:59,243 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 17:49:59,246 INFO spawned: 'flower' with pid 14
+2025-03-22 17:49:59,251 INFO spawned: 'runserver' with pid 15
+2025-03-22 17:50:00,254 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:50:00,255 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:50:00,255 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 17:50:00,255 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:18:36,205 WARN received SIGTERM indicating exit request
+2025-03-22 18:18:36,205 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 18:18:36,349 INFO stopped: runserver (exit status 0)
+2025-03-22 18:18:36,558 INFO stopped: flower (exit status 0)
+2025-03-22 18:18:37,818 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 18:18:39,820 INFO waiting for whatsapp-initiator to die
+2025-03-22 18:18:40,764 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 18:20:16,710 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 18:20:16,712 INFO supervisord started with pid 1
+2025-03-22 18:20:17,718 INFO spawned: 'whatsapp-initiator' with pid 33
+2025-03-22 18:20:17,721 INFO spawned: 'whatsapp-process' with pid 34
+2025-03-22 18:20:17,724 INFO spawned: 'flower' with pid 35
+2025-03-22 18:20:17,730 INFO spawned: 'runserver' with pid 36
+2025-03-22 18:20:18,737 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:20:18,738 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:20:18,738 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:20:18,738 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:20:36,000 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 18:20:36,003 INFO supervisord started with pid 1
+2025-03-22 18:20:37,010 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 18:20:37,014 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 18:20:37,017 INFO spawned: 'flower' with pid 13
+2025-03-22 18:20:37,021 INFO spawned: 'runserver' with pid 14
+2025-03-22 18:20:38,025 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:20:38,025 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:20:38,026 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:20:38,026 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:23:50,412 WARN received SIGTERM indicating exit request
+2025-03-22 18:23:50,413 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 18:23:50,571 INFO stopped: runserver (exit status 0)
+2025-03-22 18:23:50,868 INFO stopped: flower (exit status 0)
+2025-03-22 18:23:53,642 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 18:23:53,642 INFO waiting for whatsapp-initiator to die
+2025-03-22 18:23:55,471 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 18:24:04,254 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 18:24:04,257 INFO supervisord started with pid 1
+2025-03-22 18:24:05,262 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 18:24:05,264 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 18:24:05,267 INFO spawned: 'flower' with pid 13
+2025-03-22 18:24:05,274 INFO spawned: 'runserver' with pid 14
+2025-03-22 18:24:06,276 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:24:06,279 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:24:06,280 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:24:06,281 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:25:49,949 WARN received SIGTERM indicating exit request
+2025-03-22 18:25:49,950 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 18:25:50,091 INFO stopped: runserver (exit status 0)
+2025-03-22 18:25:50,329 INFO stopped: flower (exit status 0)
+2025-03-22 18:25:51,744 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 18:25:53,747 INFO waiting for whatsapp-initiator to die
+2025-03-22 18:25:53,846 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 18:31:52,085 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 18:31:52,088 INFO supervisord started with pid 1
+2025-03-22 18:31:53,094 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 18:31:53,097 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 18:31:53,101 INFO spawned: 'flower' with pid 13
+2025-03-22 18:31:53,104 INFO spawned: 'runserver' with pid 14
+2025-03-22 18:31:54,108 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:31:54,109 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:31:54,109 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:31:54,109 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:39:11,906 WARN received SIGTERM indicating exit request
+2025-03-22 18:39:11,907 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 18:39:12,045 INFO stopped: runserver (exit status 0)
+2025-03-22 18:39:12,277 INFO stopped: flower (exit status 0)
+2025-03-22 18:39:13,829 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 18:39:15,831 INFO waiting for whatsapp-initiator to die
+2025-03-22 18:39:15,916 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 18:39:24,221 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 18:39:24,223 INFO supervisord started with pid 1
+2025-03-22 18:39:25,229 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 18:39:25,232 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 18:39:25,234 INFO spawned: 'flower' with pid 13
+2025-03-22 18:39:25,236 INFO spawned: 'runserver' with pid 14
+2025-03-22 18:39:26,239 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:39:26,239 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:39:26,240 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 18:39:26,240 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:07:30,528 WARN received SIGTERM indicating exit request
+2025-03-22 19:07:30,532 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:07:30,679 INFO stopped: runserver (exit status 0)
+2025-03-22 19:07:30,937 INFO stopped: flower (exit status 0)
+2025-03-22 19:07:32,323 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:07:34,327 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:07:34,365 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:07:41,833 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:07:41,835 INFO supervisord started with pid 1
+2025-03-22 19:07:42,840 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 19:07:42,842 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 19:07:42,845 INFO spawned: 'flower' with pid 14
+2025-03-22 19:07:42,847 INFO spawned: 'runserver' with pid 15
+2025-03-22 19:07:43,851 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:07:43,852 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:07:43,852 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:07:43,852 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:09:10,257 WARN received SIGTERM indicating exit request
+2025-03-22 19:09:10,260 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:09:10,416 INFO stopped: runserver (exit status 0)
+2025-03-22 19:09:10,681 INFO stopped: flower (exit status 0)
+2025-03-22 19:09:12,443 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:09:13,445 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:09:14,339 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:09:22,585 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:09:22,587 INFO supervisord started with pid 1
+2025-03-22 19:09:23,594 INFO spawned: 'whatsapp-initiator' with pid 11
+2025-03-22 19:09:23,598 INFO spawned: 'whatsapp-process' with pid 12
+2025-03-22 19:09:23,601 INFO spawned: 'flower' with pid 13
+2025-03-22 19:09:23,605 INFO spawned: 'runserver' with pid 14
+2025-03-22 19:09:24,609 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:09:24,609 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:09:24,609 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:09:24,610 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:13:45,967 WARN received SIGTERM indicating exit request
+2025-03-22 19:13:45,967 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:13:46,120 INFO stopped: runserver (exit status 0)
+2025-03-22 19:13:46,381 INFO stopped: flower (exit status 0)
+2025-03-22 19:13:48,520 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:13:49,521 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:13:50,621 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:14:00,166 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:14:00,170 INFO supervisord started with pid 1
+2025-03-22 19:14:01,175 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 19:14:01,183 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 19:14:01,188 INFO spawned: 'flower' with pid 14
+2025-03-22 19:14:01,198 INFO spawned: 'runserver' with pid 15
+2025-03-22 19:14:02,207 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:14:02,208 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:14:02,209 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:14:02,209 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:16:30,709 WARN received SIGTERM indicating exit request
+2025-03-22 19:16:30,711 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:16:30,869 INFO stopped: runserver (exit status 0)
+2025-03-22 19:16:31,095 INFO stopped: flower (exit status 0)
+2025-03-22 19:16:32,787 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:16:33,789 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:16:34,755 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:18:17,500 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:18:17,504 INFO supervisord started with pid 1
+2025-03-22 19:18:18,509 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 19:18:18,513 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 19:18:18,516 INFO spawned: 'flower' with pid 14
+2025-03-22 19:18:18,524 INFO spawned: 'runserver' with pid 15
+2025-03-22 19:18:19,528 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:18:19,529 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:18:19,529 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:18:19,529 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:23:18,731 WARN received SIGTERM indicating exit request
+2025-03-22 19:23:18,731 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:23:18,907 INFO stopped: runserver (exit status 0)
+2025-03-22 19:23:19,195 INFO stopped: flower (exit status 0)
+2025-03-22 19:23:20,621 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:23:22,624 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:23:23,425 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:23:31,550 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:23:31,552 INFO supervisord started with pid 1
+2025-03-22 19:23:32,558 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 19:23:32,562 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 19:23:32,564 INFO spawned: 'flower' with pid 14
+2025-03-22 19:23:32,566 INFO spawned: 'runserver' with pid 15
+2025-03-22 19:23:33,569 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:23:33,569 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:23:33,569 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:23:33,570 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:35:26,418 WARN received SIGTERM indicating exit request
+2025-03-22 19:35:26,418 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:35:26,573 INFO stopped: runserver (exit status 0)
+2025-03-22 19:35:26,845 INFO stopped: flower (exit status 0)
+2025-03-22 19:35:29,684 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:35:29,684 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:35:32,020 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:36:09,137 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:36:09,140 INFO supervisord started with pid 1
+2025-03-22 19:36:10,147 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 19:36:10,152 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 19:36:10,155 INFO spawned: 'flower' with pid 14
+2025-03-22 19:36:10,161 INFO spawned: 'runserver' with pid 15
+2025-03-22 19:36:11,164 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:36:11,164 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:36:11,165 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:36:11,165 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:39:10,788 WARN received SIGTERM indicating exit request
+2025-03-22 19:39:10,788 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:39:10,950 INFO stopped: runserver (exit status 0)
+2025-03-22 19:39:11,226 INFO stopped: flower (exit status 0)
+2025-03-22 19:39:12,609 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:39:14,613 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:39:14,772 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:39:28,707 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:39:28,710 INFO supervisord started with pid 1
+2025-03-22 19:39:29,715 INFO spawned: 'whatsapp-initiator' with pid 13
+2025-03-22 19:39:29,718 INFO spawned: 'whatsapp-process' with pid 14
+2025-03-22 19:39:29,720 INFO spawned: 'flower' with pid 15
+2025-03-22 19:39:29,723 INFO spawned: 'runserver' with pid 16
+2025-03-22 19:39:30,727 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:39:30,727 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:39:30,728 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:39:30,728 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:53:11,538 WARN received SIGTERM indicating exit request
+2025-03-22 19:53:11,539 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:53:11,709 INFO stopped: runserver (exit status 0)
+2025-03-22 19:53:11,948 INFO stopped: flower (exit status 0)
+2025-03-22 19:53:13,023 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:53:15,025 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:53:16,061 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:53:26,231 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:53:26,233 INFO supervisord started with pid 1
+2025-03-22 19:53:27,240 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 19:53:27,244 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 19:53:27,247 INFO spawned: 'flower' with pid 14
+2025-03-22 19:53:27,250 INFO spawned: 'runserver' with pid 15
+2025-03-22 19:53:28,258 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:53:28,263 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:53:28,263 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:53:28,263 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:58:54,387 WARN received SIGTERM indicating exit request
+2025-03-22 19:58:54,389 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-22 19:58:54,523 INFO stopped: runserver (exit status 0)
+2025-03-22 19:58:54,817 INFO stopped: flower (exit status 0)
+2025-03-22 19:58:56,620 INFO stopped: whatsapp-process (exit status 0)
+2025-03-22 19:58:57,625 INFO waiting for whatsapp-initiator to die
+2025-03-22 19:58:58,422 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-22 19:59:13,335 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-22 19:59:13,338 INFO supervisord started with pid 1
+2025-03-22 19:59:14,344 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-22 19:59:14,347 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-22 19:59:14,349 INFO spawned: 'flower' with pid 14
+2025-03-22 19:59:14,352 INFO spawned: 'runserver' with pid 15
+2025-03-22 19:59:15,357 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:59:15,358 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:59:15,358 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-22 19:59:15,358 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:11:02,845 WARN received SIGTERM indicating exit request
+2025-03-23 18:11:02,848 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 18:11:03,058 INFO stopped: runserver (exit status 0)
+2025-03-23 18:11:03,363 INFO stopped: flower (exit status 0)
+2025-03-23 18:11:04,747 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 18:11:06,139 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 18:12:34,555 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 18:12:34,558 INFO supervisord started with pid 1
+2025-03-23 18:12:35,565 INFO spawned: 'whatsapp-initiator' with pid 63
+2025-03-23 18:12:35,568 INFO spawned: 'whatsapp-process' with pid 64
+2025-03-23 18:12:35,571 INFO spawned: 'flower' with pid 65
+2025-03-23 18:12:35,578 INFO spawned: 'runserver' with pid 66
+2025-03-23 18:12:36,582 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:12:36,582 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:12:36,582 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:12:36,588 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:14:29,931 WARN received SIGTERM indicating exit request
+2025-03-23 18:14:29,932 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 18:14:30,129 INFO stopped: runserver (exit status 0)
+2025-03-23 18:14:30,448 INFO stopped: flower (exit status 0)
+2025-03-23 18:14:32,444 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 18:14:33,446 INFO waiting for whatsapp-initiator to die
+2025-03-23 18:14:34,563 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 18:15:09,109 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 18:15:09,111 INFO supervisord started with pid 1
+2025-03-23 18:15:10,116 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-23 18:15:10,120 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-23 18:15:10,129 INFO spawned: 'flower' with pid 14
+2025-03-23 18:15:10,138 INFO spawned: 'runserver' with pid 15
+2025-03-23 18:15:11,143 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:15:11,143 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:15:11,143 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:15:11,143 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:22:44,537 WARN received SIGTERM indicating exit request
+2025-03-23 18:22:44,538 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 18:22:44,661 INFO stopped: runserver (exit status 0)
+2025-03-23 18:22:44,884 INFO stopped: flower (exit status 0)
+2025-03-23 18:22:47,502 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 18:22:48,504 INFO waiting for whatsapp-initiator to die
+2025-03-23 18:22:49,533 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 18:22:57,026 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 18:22:57,029 INFO supervisord started with pid 1
+2025-03-23 18:22:58,035 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-23 18:22:58,038 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-23 18:22:58,040 INFO spawned: 'flower' with pid 14
+2025-03-23 18:22:58,042 INFO spawned: 'runserver' with pid 15
+2025-03-23 18:22:59,044 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:22:59,045 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:22:59,045 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:22:59,048 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:27:26,606 WARN received SIGTERM indicating exit request
+2025-03-23 18:27:26,607 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 18:27:26,769 INFO stopped: runserver (exit status 0)
+2025-03-23 18:27:27,023 INFO stopped: flower (exit status 0)
+2025-03-23 18:27:30,027 INFO waiting for whatsapp-initiator, whatsapp-process to die
+2025-03-23 18:27:30,134 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 18:27:32,110 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 18:27:48,984 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 18:27:48,987 INFO supervisord started with pid 1
+2025-03-23 18:27:49,993 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-23 18:27:49,996 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-23 18:27:50,000 INFO spawned: 'flower' with pid 14
+2025-03-23 18:27:50,003 INFO spawned: 'runserver' with pid 15
+2025-03-23 18:27:51,012 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:27:51,013 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:27:51,015 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:27:51,015 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:28:37,216 WARN received SIGTERM indicating exit request
+2025-03-23 18:28:37,216 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 18:28:37,382 INFO stopped: runserver (exit status 0)
+2025-03-23 18:28:37,657 INFO stopped: flower (exit status 0)
+2025-03-23 18:28:39,682 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 18:28:40,683 INFO waiting for whatsapp-initiator to die
+2025-03-23 18:28:41,685 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 18:28:52,042 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 18:28:52,045 INFO supervisord started with pid 1
+2025-03-23 18:28:53,051 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-23 18:28:53,055 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-23 18:28:53,059 INFO spawned: 'flower' with pid 14
+2025-03-23 18:28:53,063 INFO spawned: 'runserver' with pid 15
+2025-03-23 18:28:54,067 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:28:54,068 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:28:54,068 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:28:54,068 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:39:08,628 WARN received SIGTERM indicating exit request
+2025-03-23 18:39:08,628 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 18:39:08,785 INFO stopped: runserver (exit status 0)
+2025-03-23 18:39:09,070 INFO stopped: flower (exit status 0)
+2025-03-23 18:39:10,361 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 18:39:12,357 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 18:39:23,115 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 18:39:23,118 INFO supervisord started with pid 1
+2025-03-23 18:39:24,123 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-23 18:39:24,126 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-23 18:39:24,128 INFO spawned: 'flower' with pid 14
+2025-03-23 18:39:24,130 INFO spawned: 'runserver' with pid 15
+2025-03-23 18:39:25,134 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:39:25,135 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:39:25,135 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:39:25,135 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:42:10,769 WARN received SIGTERM indicating exit request
+2025-03-23 18:42:10,769 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 18:42:10,934 INFO stopped: runserver (exit status 0)
+2025-03-23 18:42:11,236 INFO stopped: flower (exit status 0)
+2025-03-23 18:42:14,078 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 18:42:14,078 INFO waiting for whatsapp-initiator to die
+2025-03-23 18:42:16,065 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 18:42:40,333 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 18:42:40,337 INFO supervisord started with pid 1
+2025-03-23 18:42:41,342 INFO spawned: 'whatsapp-initiator' with pid 12
+2025-03-23 18:42:41,345 INFO spawned: 'whatsapp-process' with pid 13
+2025-03-23 18:42:41,349 INFO spawned: 'flower' with pid 14
+2025-03-23 18:42:41,352 INFO spawned: 'runserver' with pid 15
+2025-03-23 18:42:42,358 INFO success: whatsapp-initiator entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:42:42,359 INFO success: whatsapp-process entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:42:42,359 INFO success: flower entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 18:42:42,361 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-03-23 19:23:45,190 WARN received SIGTERM indicating exit request
+2025-03-23 19:23:45,190 INFO waiting for whatsapp-initiator, whatsapp-process, flower, runserver to die
+2025-03-23 19:23:45,356 INFO stopped: runserver (exit status 0)
+2025-03-23 19:23:45,608 INFO stopped: flower (exit status 0)
+2025-03-23 19:23:47,169 INFO stopped: whatsapp-process (exit status 0)
+2025-03-23 19:23:49,173 INFO waiting for whatsapp-initiator to die
+2025-03-23 19:23:49,436 INFO stopped: whatsapp-initiator (exit status 0)
+2025-03-23 19:25:10,354 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 19:25:10,355 INFO supervisord started with pid 1
+2025-03-23 19:25:41,889 WARN received SIGTERM indicating exit request
+2025-03-23 19:25:51,012 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-03-23 19:25:51,014 INFO supervisord started with pid 1
+2025-03-23 19:25:52,020 INFO spawned: 'runserver' with pid 12
+2025-03-23 19:25:53,021 INFO success: runserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

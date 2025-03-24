@@ -3,7 +3,7 @@
 echo "Running makemigrations and migrating the Database at startup of the project"
 
 # Run makemigrations before migrate
-while ! python manage.py makemigrations app 2>&1; do
+while ! yes | python manage.py makemigrations app 2>&1; do
    echo "Makemigrations in progress..."
    sleep 3
 done

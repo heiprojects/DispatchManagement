@@ -12,3 +12,7 @@ class Admin(models.Model):
     is_active = models.BooleanField(default=True, null=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+    USERNAME_FIELD = 'username'
+    REQUIRED_FIELDS = ['password']

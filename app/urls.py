@@ -16,8 +16,18 @@ Including another URLconf
 """
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from app.views import *
-
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from app.views import (
+    AgentViewSet,
+    AdminViewSet,
+    RolesViewSet,
+    StationViewSet,
+    GendersViewSet,
+    EventViewSet,
+    PatientViewSet,
+    ChiefComplaintViewSet,
+    admin_login
+)
 
 router = DefaultRouter()
 router.register(r'agents', AgentViewSet)
@@ -27,9 +37,10 @@ router.register(r'station', StationViewSet)
 router.register(r'genders', GendersViewSet)
 router.register(r'event', EventViewSet)
 router.register(r'patient', PatientViewSet)
-
-
+router.register(r'chief_complaint', ChiefComplaintViewSet)
 
 urlpatterns = [
+    path('api/admin/login/', admin_login, name='admin-login'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('', include(router.urls)),
 ]
